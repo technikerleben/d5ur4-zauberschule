@@ -8,6 +8,15 @@ Die Kinder wählen ihre Richtung selbst und dürfen jederzeit wechseln:
 Beide Richtungen nutzen denselben Lernweg, dasselbe Heft und dieselben Pläne.
 Die Lernerfolgskontrolle bleibt wie geplant (Material A/B/C, andere Schule, siehe `d5-jahresplanung/04-spannend-erzaehlen`).
 
+## Zwei Achsen: Schwierigkeit und Standard
+
+- **★ ★★ ★★★ = Schwierigkeit:** wie viel Hilfe und Vorgabe ein Kind nutzt. Das Kind wählt pro Pflichtaufgabe.
+  ★ Karten so, wie sie sind, mit vielen Hilfen · ★★ Karten ausbauen · ★★★ eigenes Material, wenig Vorgaben.
+  Das Arbeitsblatt entspricht ★★; die **Stufenkarten** (digital) geben Hilfen für ★ und nehmen für ★★★ Vorgaben weg.
+- **Mindest-, Regel-, Leistungsstandard = Kompetenz** (Raster K1–K5): zeigt sich im Ergebnis und ist auf jeder Stufe erreichbar.
+  Sichtbar gemacht über **□ Pflicht** im Lernweg, **●** in der Checkliste und **Runde 1** der Heft-Checks.
+- Zusatzaufgaben tragen keine Sterne, sondern **➜ Weiterdenken**.
+
 ## Prinzip: nicht alles für alle kopieren
 
 Jedes Material hat eine Kennung:
@@ -51,11 +60,11 @@ stationen/index.html             Startseite der Arbeitsstationen (iPad)
 | Paket | Kompetenz | Kern |
 |---|---|---|
 | 0 | Start | Lernweg, Willkommen in Haus Blaugrund, Genre-Vergleich, Blaugrund-Heft |
-| 1 | K1 Material nutzen | Merkblatt Karten → Idee, Schreibkarten (Bilder), Würfeltabellen, Ü1 Einleitung |
-| 2 | K2 Handlung planen | Merkblatt J-W-A-D-D-A-A, Ü2 Mustergeschichte + Bauplan-Bogen, Schreibplan, 6 Anfänge (★) |
+| 1 | K1 Material nutzen | Merkblatt Karten → Idee, Schreibkarten (Bilder), Würfeltabellen, Ü1 Einleitung, Stufenkarten |
+| 2 | K2 Handlung planen | Merkblatt J-W-A-D-D-A-A, Ü2 Mustergeschichte (mit/ohne Randspalte) + Bauplan-Bogen, Schreibplan, Übungsgeschichte planen (6 Anfänge), Stufenkarten |
 | 3 | K3 Spannung | Merkblatt Spannungsmacher, Ü3 Sinne (Gezeitenpfad), Ü4 Zeitlupe |
 | 4 | K4 anschaulich | Ü5 Profi (Ben in der Grotte), Ü6 wörtliche Rede, Verbliste |
-| 5 | K5 überarbeiten | Checkliste K1–K5, Schreibkonferenz, Feedbackkarte, Schreibvorlagen |
+| 5 | K5 überarbeiten | Checkliste K1–K5 mit ●, Schreibkonferenz, Feedbackkarte, Schreibvorlagen, Übungsgeschichte schreiben, Stufenkarte |
 | 6 | Wahlzeit | Geisterwesen würfeln + Steckbrief, Weltsteckbrief ★★★, Labyrinth, Märchen umformen |
 
 ## Aufbau

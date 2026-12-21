@@ -28,16 +28,17 @@ WOERTERBOX = ("der blaue Nebel · die nassen Fußspuren · das flackernde Leucht
 UE3 = {
     "id": "3-2", "titel": "Ü3 Mit allen Sinnen", "paket": 3, "art": "K",
     "seiten": [[
-        {"t": "kopf", "nr": "Ü3", "titel": "Mit allen Sinnen: auf dem Gezeitenpfad", "sterne": "★★"},
+        {"t": "kopf", "nr": "Ü3", "titel": "Mit allen Sinnen: auf dem Gezeitenpfad"},
+        {"t": "stufe"},
         {"t": "spalten", "verhaeltnis": "42mm 1fr", "spalten": [
             [{"t": "bild", "src": "karten/ort-01-gezeitenpfad.jpg", "grau": True, "w": "100%"}],
             [{"t": "auf", "nr": "1", "text": "Sieh dir das Bild an der Station an. Stell dir vor: Du gehst bei Ebbe allein über den Gezeitenpfad. Der Nebel kommt. Schreibe in die Tabelle, was du siehst, hörst, fühlst und riechst. {heft:4}"}]]},
-        {"t": "tab", "breiten": ["25%", "25%", "25%", "25%"], "kopf": ["sehen", "hören", "fühlen", "riechen"], "leer": 1, "leerhoehe": 48},
+        {"t": "tab", "breiten": ["25%", "25%", "25%", "25%"], "kopf": ["sehen", "hören", "fühlen", "riechen"], "leer": 1, "leerhoehe": 36},
         {"t": "kasten", "stil": "grau", "titel": "Wörterbox · Du darfst auch eigene Ideen aufschreiben.", "text": WOERTERBOX},
         {"t": "auf", "nr": "2", "text": "Beschreibe in deinem Heft, was du auf dem Gezeitenpfad erlebst. Verwende Wörter aus deiner Tabelle. Schreibe in der **Ich-Form** im **Präteritum**. So kannst du anfangen:"},
         {"t": "p", "cls": "zitat", "text": "Es war ein später Nachmittag im Herbst. Ich lief allein über den Gezeitenpfad und …"},
         {"t": "kasten", "titel": "Prüfe", "inhalt": [{"t": "check", "items": [
-            "Ich habe mindestens drei Sinne benutzt.", "Ich schreibe in der Ich-Form und im Präteritum.", "Meine Sätze beginnen unterschiedlich. {heft:10}"]}]},
+            "Ich habe mindestens drei Sinne benutzt.", "Ich schreibe in der Ich-Form und im Präteritum."]}]},
     ]],
 }
 
@@ -53,8 +54,8 @@ UE4 = {
                                  "Was denkt sie?", "Was riecht sie?", "Was macht der Geist? Langsam oder schnell?"]},
         {"t": "auf", "nr": "2", "text": "Schreibe die Stelle neu, in **Zeitlupe**. Nutze deine Stichwörter. Mindestens 8 Sätze. Am Höhepunkt: kurze Sätze! {heft:4}"},
         {"t": "kasten", "titel": "So kannst du anfangen", "text": "Ida legte ihre Hand auf die eiskalte Klinke. Langsam, ganz langsam drückte sie sie hinunter …"},
-        {"t": "auf", "nr": "3", "text": "★★ Schreibe den Höhepunkt zweimal: einmal schnell (3 Sätze) und einmal gedehnt. Lies beide zu zweit vor. Welche Fassung ist spannender? Warum?"},
-        {"t": "auf", "nr": "4", "text": "★★★ Lege eine **falsche Fährte**: Die Lesenden denken, es ist ein Geist. Am Ende ist es etwas ganz anderes."},
+        {"t": "auf", "nr": "3", "weiter": True, "text": "Schreibe den Höhepunkt zweimal: einmal schnell (3 Sätze) und einmal gedehnt. Lies beide zu zweit vor. Welche Fassung ist spannender? Warum?"},
+        {"t": "auf", "nr": "4", "weiter": True, "text": "Lege eine **falsche Fährte**: Die Lesenden denken, es ist ein Geist. Am Ende ist es etwas ganz anderes."},
         {"t": "kasten", "titel": "Prüfe mit dem Merkblatt Spannungsmacher", "inhalt": [{"t": "check", "items": [
             "Ich habe mindestens drei Spannungsmacher benutzt.", "Ich verrate nicht sofort, was hinter der Tür ist.", "Meine Fassung ist mindestens dreimal so lang wie die blasse Stelle."]}]},
     ]],

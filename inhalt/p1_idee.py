@@ -152,6 +152,7 @@ UE1 = {
     "id": "1-4", "titel": "Ü1 Die Einleitung", "paket": 1, "art": "K",
     "seiten": [[
         {"t": "kopf", "nr": "Ü1", "titel": "Die Einleitung"},
+        {"t": "stufe"},
         {"t": "p", "text": "Die Einleitung ist der Anfang einer Geschichte. Sie ist **kurz** (2 bis 4 Sätze) und beantwortet drei Fragen: **Wer?** **Wo?** **Wann?** {heft:2}"},
         {"t": "auf", "nr": "1", "text": "Lies die Einleitungen. Unterstreiche wer, wo und wann. Schreibe die Antworten auf."},
         {"t": "kasten", "stil": "grau", "inhalt": [
@@ -167,7 +168,7 @@ UE1 = {
         {"t": "auf", "nr": "2", "text": "Schreibe deine eigene Einleitung. Nimm dein Trio oder deinen Würfelwurf. Beantworte wer, wo und wann. {heft:2}"},
         {"t": "linien", "n": 8},
         {"t": "auf", "nr": "3", "text": "Unterstreiche in deiner Einleitung wer, wo und wann. Fehlt etwas? Ergänze es."},
-        {"t": "auf", "nr": "4", "text": "★★ Zeige schon in der Einleitung die Stimmung: Ist es gemütlich oder unheimlich? Nutze ein Adjektiv. {heft:8}"},
+        {"t": "auf", "nr": "4", "weiter": True, "text": "Zeige schon in der Einleitung die Stimmung: Ist es gemütlich oder unheimlich? Nutze ein Adjektiv. {heft:8}"},
         {"t": "kasten", "titel": "Prüfe", "inhalt": [{"t": "check", "items": [
             "Meine Einleitung hat 2 bis 4 Sätze.", "Sie beantwortet wer, wo und wann.", "Sie steht im Präteritum."]}]},
     ]],
@@ -185,7 +186,7 @@ LOES_UE1 = {
         {"t": "kasten", "text": "An einem __nebligen Morgen im November__ stand __Emre__ allein __am Hafen von Sturmfels__. Die Boote schaukelten, und die Möwen kreischten. Emre wartete auf die Ebbe, aber das Wasser wollte einfach nicht sinken."},
         {"t": "h", "text": "So prüfst du"},
         {"t": "check", "items": ["Die Einleitung hat 2 bis 4 Sätze.", "Wer, wo und wann sind unterstrichen.", "Sie steht im Präteritum.",
-                                 "★★ Ein Adjektiv zeigt die Stimmung (neblig, stürmisch, gemütlich …)."]},
+                                 "Weiterdenken: Ein Adjektiv zeigt die Stimmung (neblig, stürmisch, gemütlich …)."]},
     ]],
 }
 

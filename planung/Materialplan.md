@@ -16,6 +16,16 @@ Stand: 21.12.2026
 4. Grusel und Zauberei **verbunden**: Bannzauber und Geisterkunde als Richtungen in Haus Blaugrund, jedes Kind wählt
 5. Spannungsbogen bleibt **J-W-A-D-D-A-A** wie im Märchen (Lösung und Schluss getrennt). Das Gruselmaterial hatte J-W-A-D-D-A.
 
+## Überarbeitung 21.12.2026: Schwierigkeit und Standard getrennt
+
+- ★/★★/★★★ nur für Schwierigkeit (Hilfen, Vorgaben, Anspruch der Texte und Aufgaben); die Standards des Rasters sind auf jeder Stufe erreichbar
+- Lernweg: □ Pflicht (Stufe einkreisen) und ○ Übung/Wahl; Pflicht: Ü1, Trio-Ideen, Ü2, Schreibplan, Ü3, Ü6, eigene Geschichte, Checkliste, Schreibkonferenz, Überarbeitung
+- Stufenkarten je Pflichtaufgabe (1-6, 2-13, 3-5, 4-5, 5-12), nur digital; Arbeitsblatt = ★★
+- ★ heißt „Karten so, wie sie sind, mit vielen Hilfen“; die sechs Anfänge sind eine Übungsgeschichte auf jeder Stufe (Planen in Paket 2, Schreiben in Paket 5)
+- Pflichtgeschichte für alle aus Material; ★★★ (eigene Welt) übt vor der Arbeit einmal mit fremden Karten
+- Mindeststandard sichtbar: ● in der Checkliste, Heft-Checks in Runden (Runde 1 = Mindeststandard)
+- Zusatzaufgaben: ➜ Weiterdenken statt Sterne
+
 ## Zuordnung Gruselmaterial → Blaugrund
 
 | Gruselmaterial | Blaugrund | Art |
@@ -28,7 +38,7 @@ Stand: 21.12.2026
 | Ü3 Ben im Keller | 4-1 Ü5 Ben in der Grotte | D (Heft) |
 | Ü4 Sinne Bus-Bild | 3-2 Ü3 Sinne auf dem Gezeitenpfad | K |
 | Schreibplan (3 S.) | 2-5 Schreibplan (Material A/B/C ergänzt) | K (+ B 2-6) |
-| 12 Fortsetzungsanfänge | 2-7 bis 2-12, sechs Anfänge | B |
+| 12 Fortsetzungsanfänge | sechs Anfänge: 2-7 bis 2-12 planen, 5-6 bis 5-11 schreiben | B |
 | Würfelgeschichte | 1-3 Würfeltabellen Bannzauber / Geisterkunde | L + D |
 | Gruselfigur würfeln + blanko | 6-1 Geisterwesen würfeln + 6-2 Steckbrief | L + B |
 | Labyrinthgeschichte | 6-4 Labyrinth durch Haus Blaugrund (mit Stationen) | B |
@@ -51,7 +61,8 @@ Spannend und unheimlich, nie brutal: kein Blut, keine Gewalt. Gestrichen wurden 
 
 ## Noch nicht gebaut
 
-- Gelingensnachweise GN1–GN5 und Probearbeit (Sperrregel: eigene Impulse, nicht aus den Karten 1-2)
+- Gelingensnachweise bzw. kurze Checks nach Paket 2, 3, 4 und Probearbeit
+- Ü5 in Stufen, Merkblätter sprachlich vereinfachen (Sperrregel: eigene Impulse, nicht aus den Karten 1-2)
 - Inputs (HTML-Präsentationen) zu den Paketen
 - Lern-App / digitaler Kartenwürfel
 - Ereigniskarten ohne Bild; Bilder für Orte 9–10 und Figuren liegen vor, weitere Motive laut Bildliste offen

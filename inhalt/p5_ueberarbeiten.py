@@ -4,15 +4,16 @@ CHECKLISTE = {
     "id": "5-1", "titel": "Checkliste", "paket": 5, "art": "K", "groesse": 13.5,
     "hinweis": "eine pro Kind; für die zweite Geschichte im Bedarfsstapel (5-2)",
     "seiten": [[
-        {"t": "kopf", "titel": "Checkliste: Meine Geschichte", "unter": "Prüfe zuerst selbst. Dann prüft ein Kind aus deiner Schreibkonferenz. Kreuze an."},
+        {"t": "kopf", "titel": "Checkliste: Meine Geschichte", "unter": "Prüfe zuerst selbst, dann prüft ein Kind aus deiner Schreibkonferenz. **●** = Das muss in jeder Geschichte stimmen. Alles andere macht sie besser."},
+        {"t": "stufe", "text": "Die Stufenkarte zeigt dir, wie du prüfst."},
         {"t": "tab", "stil": "klein", "breiten": ["74%", "11%", "15%"], "kopf": ["", "ich", "Partnerkind"], "zeilen": [
             ["**K1 · Karten nutzen**", "", ""],
-            ["Ort, Figur und Ereignis kommen sichtbar in meiner Geschichte vor.", "○", "○"],
+            ["**●** Ort, Figur und Ereignis kommen sichtbar in meiner Geschichte vor.", "○", "○"],
             ["Ich habe mindestens eine eigene Idee dazu erfunden.", "○", "○"],
             ["**K2 · Handlung**", "", ""],
-            ["Die Einleitung sagt wer, wo und wann. {heft:2}", "○", "○"],
-            ["Es gibt ein klares Problem und einen Höhepunkt.", "○", "○"],
-            ["Der Schluss passt zur Geschichte.", "○", "○"],
+            ["**●** Die Einleitung sagt wer, wo und wann. {heft:2}", "○", "○"],
+            ["**●** Es gibt ein klares Problem und einen Höhepunkt.", "○", "○"],
+            ["**●** Der Schluss passt zur Geschichte.", "○", "○"],
             ["**K3 · Spannung**", "", ""],
             ["Das Problem wird angekündigt.", "○", "○"],
             ["Der Höhepunkt ist in Zeitlupe erzählt und ist der längste Teil.", "○", "○"],
@@ -20,15 +21,14 @@ CHECKLISTE = {
             ["**K4 · Anschaulich**", "", ""],
             ["Ich benutze treffende Verben statt „ging“ und „sagte“. {heft:6}", "○", "○"],
             ["Meine Sätze beginnen unterschiedlich. {heft:10}", "○", "○"],
-            ["Es gibt wörtliche Rede mit richtigen Zeichen. {heft:11}", "○", "○"],
+            ["**●** Es gibt wörtliche Rede mit richtigen Zeichen. {heft:11}", "○", "○"],
             ["Ich habe eine Redewendung oder einen Vergleich. {heft:5}", "○", "○"],
             ["**K5 · Prüfen**", "", ""],
-            ["Alle Verben stehen im Präteritum. {heft:7}", "○", "○"],
-            ["Satzanfänge und Nomen sind groß, jeder Satz hat ein Schlusszeichen. {heft:12}", "○", "○"],
+            ["**●** Alle Verben stehen im Präteritum. {heft:7}", "○", "○"],
+            ["**●** Satzanfänge und Nomen sind groß, jeder Satz hat ein Schlusszeichen. {heft:12}", "○", "○"],
             ["Ich habe meine Geschichte einmal leise und einmal halblaut gelesen.", "○", "○"],
         ]},
-        {"t": "p", "text": "**Das verbessere ich als Erstes:**"},
-        {"t": "linien", "n": 2},
+        {"t": "p", "text": "**Das verbessere ich als Erstes:** ____________________________________________"},
     ]],
 }
 
@@ -107,4 +107,6 @@ SCHREIBVORLAGE = {
     ],
 }
 
-MATERIAL = [CHECKLISTE, CHECKLISTE_B, KONFERENZ, FEEDBACK, SCHREIBVORLAGE]
+from inhalt.p2_planen import ANFANG_SCHREIBEN  # noqa: E402
+
+MATERIAL = [CHECKLISTE, CHECKLISTE_B, KONFERENZ, FEEDBACK, SCHREIBVORLAGE] + ANFANG_SCHREIBEN

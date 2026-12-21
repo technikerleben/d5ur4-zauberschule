@@ -22,7 +22,7 @@ UE5 = {
         {"t": "auf", "nr": "8", "text": "„… als er ein Geräusch hörte.“ Füge ein Adjektiv für „Geräusch“ ein. Oder schreibe, was er genau hörte.", "heft": "4, 8"},
         {"t": "auf", "nr": "9", "text": "„Er drehte sich noch einmal um. Er sah, dass …“ Verbinde die zwei Sätze.", "heft": "10"},
         {"t": "auf", "nr": "10", "text": "„Ben bekam Angst.“ Ersetze das durch eine Redewendung.", "heft": "5"},
-        {"t": "auf", "nr": "11", "text": "★★ Lass Ben etwas sagen oder denken. Setze die Zeichen der wörtlichen Rede.", "heft": "11"},
+        {"t": "auf", "nr": "11", "weiter": True, "text": "Lass Ben etwas sagen oder denken. Setze die Zeichen der wörtlichen Rede.", "heft": "11"},
         {"t": "auf", "nr": "12", "text": "Schreibe die ganze neue Geschichte in dein Heft."},
     ]],
 }
@@ -30,9 +30,10 @@ UE5 = {
 
 UE6 = {
     "id": "4-2", "titel": "Ü6 Wörtliche Rede", "paket": 4, "art": "K",
-    "css": ".rede p{font-size:1.06em;line-height:2.1;margin-bottom:0}.rede{margin-left:6mm}",
+    "css": ".rede p{font-size:1.06em;line-height:1.85;margin-bottom:0}.rede{margin-left:6mm}",
     "seiten": [[
         {"t": "kopf", "nr": "Ü6", "titel": "Wörtliche Rede"},
+        {"t": "stufe"},
         {"t": "kasten", "titel": "Merke {heft:11}", "text": "vorn: Herr Knarr brummte: „Ihr seid spät.“\nhinten: „Wer ist da?“, flüsterte Noor.\nMitte: „Das ist“, murmelte Ben, „bestimmt nur der Wind.“"},
         {"t": "auf", "nr": "1", "text": "Setze die fehlenden Zeichen ein: „ “ : , ? !"},
         {"t": "html", "html": "<div class=rede>" + "".join(f"<p>{x}</p>" for x in [
@@ -45,8 +46,8 @@ UE6 = {
         {"t": "auf", "nr": "2", "text": "Stelle den Begleitsatz nach hinten. Schreibe den Satz neu.\nHerr Knarr brummte: „Ihr seid zu spät.“"},
         {"t": "linien", "n": 2},
         {"t": "auf", "nr": "3", "text": "Ersetze „sagte“ durch ein besseres Verb. {heft:6}\n„Lauf!“, sagte Emre. → „Lauf!“, ____________ Emre.\n„Psst, da ist jemand“, sagte Noor. → ____________\n„Mrrrau“, sagte Kompass. → ____________"},
-        {"t": "auf", "nr": "4", "text": "★★ Ida trifft nachts Herrn Knarr im Flur. Schreibe ein kurzes Gespräch mit mindestens drei Sätzen. Benutze alle drei Stellungen des Begleitsatzes."},
-        {"t": "linien", "n": 5},
+        {"t": "auf", "nr": "4", "text": "Ida trifft nachts Herrn Knarr im Flur. Schreibe ein kurzes Gespräch mit drei Sätzen wörtlicher Rede. Benutze mindestens zwei Stellungen des Begleitsatzes."},
+        {"t": "linien", "n": 4},
     ]],
 }
 

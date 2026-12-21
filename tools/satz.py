@@ -93,10 +93,17 @@ def blk(b: dict) -> str:
     if t == "p":
         cls = f' class="{b["cls"]}"' if b.get("cls") else ""
         return f'<p{cls}>{inl(b["text"])}</p>'
-    if t == "auf":  # Aufgabe mit Abhakkreis
+    if t == "auf":  # Aufgabe mit Abhakkreis; pflicht: Kästchen + Stufenwahl; weiter: Weiterdenken-Aufgabe
         heft = f' <span class=heft>Heft S. {b["heft"]}</span>' if b.get("heft") else ""
         nr = f'<b class=anr>{b["nr"]}</b>' if b.get("nr") else ""
-        return f'<div class=auf><span class=kreis>○</span>{nr}<div>{inl(b["text"])}{heft}</div></div>'
+        zeichen = "□" if b.get("pflicht") else "○"
+        weiter = '<span class=weiter>➜ Weiterdenken</span> ' if b.get("weiter") else ""
+        stufen = '<span class=stufen>★ · ★★ · ★★★</span>' if b.get("pflicht") and b.get("stufen", True) else ""
+        cls = "auf pflicht" if b.get("pflicht") else "auf"
+        return f'<div class="{cls}"><span class=kreis>{zeichen}</span>{nr}<div class=atext>{weiter}{inl(b["text"])}{heft}</div>{stufen}</div>'
+    if t == "stufe":  # Stufenwahl oben auf einem Arbeitsblatt
+        hinweis = inl(b.get("text", "Hilfen für ★ und Aufträge für ★★★ findest du an der Station."))
+        return f'<div class=stufenwahl><b>Ich arbeite auf:</b> ○ ★ &nbsp; ○ ★★ &nbsp; ○ ★★★<span>{hinweis}</span></div>'
     if t == "liste":
         return "<ul>" + "".join(f"<li>{inl(x)}</li>" for x in b["items"]) + "</ul>"
     if t == "check":
@@ -213,6 +220,11 @@ table.tab{width:100%;border-collapse:collapse;margin:2mm 0;table-layout:fixed}
 .pchecks{font-size:.86em}.pchecks div{display:flex;gap:1.5mm;margin-bottom:.8mm}
 .pchecks .heft,.rl .heft,.pfrage .heft,small .heft,.tab.klein .heft{font-size:1em}
 .blank{display:inline-block;border-bottom:1pt solid #111;height:1em;vertical-align:-.15em}
+.auf .atext{flex:1}.stufen{white-space:nowrap;font-size:.9em;padding-left:2mm;color:#333}
+.pflicht .kreis{font-size:1.25em;line-height:.9}
+.weiter{display:inline-block;border:1pt dashed #111;border-radius:3mm;padding:0 1.6mm;font-size:.88em;white-space:nowrap;line-height:1.25}
+.stufenwahl{border:1.2pt solid #111;border-radius:2mm;padding:1.4mm 3mm;margin:0 0 2.5mm;display:flex;gap:4mm;align-items:baseline;flex-wrap:wrap}
+.stufenwahl span{font-size:.9em;color:#333}
 .bild img{display:inline-block;border-radius:1.5mm}
 .bu{font-size:.86em;color:#444;margin-top:.8mm}
 .spalten{display:grid;gap:5mm}

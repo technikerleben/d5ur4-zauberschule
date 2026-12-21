@@ -11,20 +11,20 @@ def k(titel, unter):
 
 S1 = [
     k("Blaugrund-Heft", "Hilfe zum Erzählen. Such dir die Seite, die du brauchst, und leg sie neben dein Heft."),
-    {"t": "tab", "breiten": ["10%", "62%", "28%"], "kopf": ["S.", "Thema", "Stufe"], "zeilen": [
-        ["2", "**Erzählformeln** · J-W-A-D-D-A-A", ""],
+    {"t": "tab", "breiten": ["10%", "62%", "28%"], "kopf": ["S.", "Thema", "Check"], "zeilen": [
+        ["2", "**Erzählformeln** · J-W-A-D-D-A-A", "Runde 1"],
         ["3", "**Checks** · Welcher Check passt zu dir?", ""],
-        ["4", "**Sinnecheck** · sehen, hören, fühlen, riechen", "Stufe 3"],
-        ["5", "**Redewendungen und Vergleiche**", "Stufe 3"],
-        ["6", "**Verben: Wortfelder** · statt „ging“ und „sagte“", "Stufe 2"],
-        ["7", "**Verben im Präteritum**", "Stufe 1"],
-        ["8", "**Adjektive** · Stimmung zeigen", "Stufe 2"],
+        ["4", "**Sinnecheck** · sehen, hören, fühlen, riechen", "Runde 3"],
+        ["5", "**Redewendungen und Vergleiche**", "Runde 3"],
+        ["6", "**Verben: Wortfelder** · statt „ging“ und „sagte“", "Runde 2"],
+        ["7", "**Verben im Präteritum**", "Runde 1"],
+        ["8", "**Adjektive** · Stimmung zeigen", "Runde 2"],
         ["9", "**Nomen mit Artikel** · Figuren, Orte, Dinge", ""],
-        ["10", "**Satzanfänge und Bindewörter**", "Stufe 2"],
-        ["11", "**Wörtliche Rede** · Zeichen setzen", "Stufe 2"],
-        ["12", "**Rechtschreib-Tipps** · schwierige Wörter", "Stufe 1"],
+        ["10", "**Satzanfänge und Bindewörter**", "Runde 2"],
+        ["11", "**Wörtliche Rede** · Zeichen setzen", "Runde 1"],
+        ["12", "**Rechtschreib-Tipps** · schwierige Wörter", "Runde 1"],
     ]},
-    {"t": "p", "text": "Stufe 1 = Einsteiger · Stufe 2 = Fortgeschrittene · Stufe 3 = Profis (Seite 3)"},
+    {"t": "p", "text": "Die Checks prüfst du in drei Runden (Seite 3). Runde 1 machen alle."},
     {"t": "kasten", "text": "Für Bannzauber und Geisterkunde. Du darfst das Heft auch in der Arbeit benutzen."},
 ]
 
@@ -43,21 +43,22 @@ S2 = [
 ]
 
 S3 = [
-    k("Checks", "Mit den Checks machst du deine Geschichte besser. Starte mit Stufe 1. Wenn du fertig bist, nimm Stufe 2 und dann Stufe 3."),
+    k("Checks", "Prüfe deine Geschichte in Runden. Runde 1 machen alle: Das muss in jeder Geschichte stimmen. Danach machst du sie mit Runde 2 und 3 noch besser."),
     {"t": "raster", "spalten": 1, "felder": [
-        {"titel": "Stufe 1 · Einsteiger", "inhalt": [{"t": "check", "items": [
-            "Präteritum-Check: Stehen alle Verben in der Vergangenheit? {heft:7}",
-            "Rechtschreib-Check: Sind Nomen groß? Stimmen die schwierigen Wörter? {heft:12}"]}]},
-        {"titel": "Stufe 2 · Fortgeschrittene", "inhalt": [{"t": "check", "items": [
-            "Verben-Check: Statt „ging“ und „sagte“ ein treffendes Verb {heft:6}",
-            "Adjektiv-Check: Zeigen Adjektive die Stimmung? {heft:8}",
-            "Satzanfang-Check: Beginnen die Sätze verschieden? {heft:10}",
-            "Check wörtliche Rede: Stimmen die Zeichen? {heft:11}"]}]},
-        {"titel": "Stufe 3 · Profis", "inhalt": [{"t": "check", "items": [
-            "Sinnecheck: Am Höhepunkt mindestens drei Sinne {heft:4}",
-            "Redewendungs-Check: mindestens eine Redewendung oder ein Vergleich {heft:5}",
-            "Zeitlupen-Check: Ist der Höhepunkt der längste Teil?",
-            "Logik-Check: Versteht man ohne Erklärung, wo, wer und was das Problem ist? Passt alles zu den Regeln der Welt?"]}]},
+        {"titel": "Runde 1 · ● Das muss stimmen", "inhalt": [{"t": "check", "items": [
+            "Gibt es ein Problem und einen spannenden Höhepunkt? {heft:2}",
+            "Gibt es mindestens eine wörtliche Rede mit richtigen Zeichen? {heft:11}",
+            "Stehen alle Verben im Präteritum? {heft:7}",
+            "Satzanfänge und Nomen groß, am Satzende ein Zeichen? {heft:12}"]}]},
+        {"titel": "Runde 2 · besser erzählen", "inhalt": [{"t": "check", "items": [
+            "Treffende Verben statt „ging“ und „sagte“ {heft:6}",
+            "Adjektive zeigen die Stimmung. {heft:8}",
+            "Die Sätze beginnen verschieden. {heft:10}"]}]},
+        {"titel": "Runde 3 · wie ein Profi", "inhalt": [{"t": "check", "items": [
+            "Am Höhepunkt mindestens drei Sinne {heft:4}",
+            "eine Redewendung oder ein Vergleich {heft:5}",
+            "Der Höhepunkt ist in Zeitlupe erzählt und der längste Teil.",
+            "Alles passt zusammen und zu den Regeln der Welt."]}]},
     ]},
 ]
 

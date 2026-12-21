@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT))
 import satz  # noqa: E402
 
-MODULE = ["p0_start", "heft", "p1_idee", "p2_planen", "p3_spannung", "p4_anschaulich", "p5_ueberarbeiten", "p6_wahl"]
+MODULE = ["p0_start", "heft", "p1_idee", "p2_planen", "p3_spannung", "p4_anschaulich", "p5_ueberarbeiten", "p6_wahl", "stufenkarten"]
 PAKETE = {
     0: "Start · Vom Märchen nach Haus Blaugrund",
     1: "Von den Karten zur Idee (K1)",

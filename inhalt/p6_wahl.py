@@ -127,7 +127,7 @@ UMFORMEN = {
             ["Zauber", "ein sprechender Fisch", "eine Muschel, die Wünsche flüstert"], ["Gegenspieler", "die böse Hexe", "ein launischer Geist im versiegelten Flügel"],
             ["Ende", "Belohnung und Strafe", "gut, offen oder überraschend"]]},
         {"t": "auf", "nr": "3", "text": "Schreibe die neue Geschichte. Nutze den Schreibplan und dein Heft."},
-        {"t": "auf", "nr": "4", "text": "★★ Lies beide Fassungen einem anderen Kind vor. Erkennt es das Märchen wieder?"},
+        {"t": "auf", "nr": "4", "weiter": True, "text": "Lies beide Fassungen einem anderen Kind vor. Erkennt es das Märchen wieder?"},
     ]],
 }
 

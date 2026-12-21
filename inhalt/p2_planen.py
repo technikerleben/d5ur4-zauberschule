@@ -64,12 +64,27 @@ MUSTER = {
     ]],
 }
 
+# Fassung ohne Randspalte für ★★ und ★★★
+_absaetze = [z[1] for seite in MUSTER["seiten"] for b in seite if b["t"] == "rand" for z in b["zeilen"]]
+MUSTER["seiten"] = [
+    [dict(MUSTER["seiten"][0][0], unter="★ Fassung mit Randspalte: Links siehst du, welcher Teil des Spannungsbogens das ist. Unterstrichen: Redewendung oder Vergleich.")]
+    + MUSTER["seiten"][0][1:],
+    MUSTER["seiten"][1],
+    [{"t": "kopf", "nr": "Ü2", "titel": "Der Schlüssel aus Treibholz", "name": False,
+      "unter": "★★ und ★★★ Fassung ohne Randspalte: Finde die Teile des Spannungsbogens selbst."}]
+    + [{"t": "p", "cls": "absatz", "text": t.replace("__", "")} for t in _absaetze[:4]],
+    [{"t": "p", "cls": "absatz", "text": t.replace("__", "")} for t in _absaetze[4:]]
+    + [MUSTER["seiten"][1][-1]],
+]
+MUSTER["css"] = ".absatz{line-height:1.6;margin-bottom:3.5mm}"
+
 BAUPLAN = {
     "id": "2-3", "titel": "Ü2 Bauplan-Bogen", "paket": 2, "art": "K",
     "seiten": [[
         {"t": "kopf", "nr": "Ü2", "titel": "Bauplan-Bogen: Der Schlüssel aus Treibholz"},
+        {"t": "stufe"},
         {"t": "auf", "nr": "1", "text": "Lies die Geschichte an der Station. Schreibe zu jedem Teil Stichwörter auf. Keine ganzen Sätze."},
-        {"t": "tab", "breiten": ["8%", "27%", "65%"], "kopf": ["", "Teil", "Stichwörter"], "zeilenhoehe": 20, "zeilen": [
+        {"t": "tab", "breiten": ["8%", "27%", "65%"], "kopf": ["", "Teil", "Stichwörter"], "zeilenhoehe": 16, "zeilen": [
             ["**J**", "Einleitung\nWer? Wann? Wo?", ""], ["**W**", "Wunsch", ""], ["**A**", "Problem\nWie wird es angekündigt?", ""],
             ["**D**", "Suche\nWelche Versuche?", ""], ["**D**", "Höhepunkt", ""], ["**A**", "Lösung", ""], ["**A**", "Schluss", ""]]},
         {"t": "auf", "nr": "2", "text": "Schreibe zwei Redewendungen oder Vergleiche aus der Geschichte ab. {heft:5}"},
@@ -181,7 +196,7 @@ ANFAENGE = [
 
 
 def anfang_seiten(a):
-    kopf = lambda teil: {"t": "kopf", "titel": f"Anfang {a['nr']}: {a['titel']}", "unter": f"{a['richtung']} · {teil}"}
+    kopf = lambda teil: {"t": "kopf", "titel": f"Anfang {a['nr']}: {a['titel']}", "unter": f"Übungsgeschichte · {a['richtung']} · {teil}"}
     f = a["fragen"]
     return [[
         kopf("1/4 · Lies den Anfang"),
@@ -217,8 +232,15 @@ def anfang_seiten(a):
 
 
 ANFANG_MATERIAL = [
-    {"id": f"2-{6 + a['nr']}", "titel": f"Anfang {a['nr']} {a['titel']}", "paket": 2, "art": "B", "stueck": 4,
-     "css": ".anfang{font-size:1.04em;line-height:1.55}", "seiten": anfang_seiten(a)} for a in ANFAENGE
+    {"id": f"2-{6 + a['nr']}", "titel": f"Anfang {a['nr']} {a['titel']} (planen)", "paket": 2, "art": "B", "stueck": 4,
+     "hinweis": "Übungsgeschichte Teil 1 und 2", "css": ".anfang{font-size:1.04em;line-height:1.55}", "seiten": anfang_seiten(a)[:2]}
+    for a in ANFAENGE
+]
+# Teil 3 und 4 (schreiben) liegen in Paket 5, siehe p5_ueberarbeiten.py
+ANFANG_SCHREIBEN = [
+    {"id": f"5-{5 + a['nr']}", "titel": f"Anfang {a['nr']} {a['titel']} (schreiben)", "paket": 5, "art": "B", "stueck": 4,
+     "hinweis": "Übungsgeschichte Teil 3 und 4", "seiten": anfang_seiten(a)[2:]}
+    for a in ANFAENGE
 ]
 
 MATERIAL = [MERKBLATT, MUSTER, BAUPLAN, LOES_UE2, SCHREIBPLAN, SCHREIBPLAN_B] + ANFANG_MATERIAL
