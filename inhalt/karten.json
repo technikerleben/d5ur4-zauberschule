@@ -202,5 +202,87 @@
    "geheimnis": "Seinen vollen Namen kennt niemand. Und das ist auch besser so.",
    "sagt": "„Ahoi, ihr Landratten! Zu meiner Zeit …“"
   }
+ ],
+ "situationen": [
+  {
+   "id": "sit-01-schatten",
+   "name": "Der Schatten läuft davon",
+   "sym": "◐",
+   "richtung": "Geisterkunde",
+   "text": "Plötzlich bewegt sich dein Schatten anders als du. Er löst sich von deinen Füßen, winkt dir zu – und rennt davon.",
+   "frage": "Wohin will der Schatten? Was passiert, wenn du ihn nicht zurückholst?"
+  },
+  {
+   "id": "sit-02-zeit",
+   "name": "Die Zeit bleibt stehen",
+   "sym": "⌛",
+   "richtung": "Bannzauber",
+   "text": "Auf einmal erstarrt alles um dich herum: Menschen mitten im Schritt, Möwen in der Luft, Wellen wie aus Glas. Nur du kannst dich noch bewegen.",
+   "frage": "Wer oder was hat die Zeit angehalten? Wie bringst du sie wieder in Gang?"
+  },
+  {
+   "id": "sit-03-kopfstand",
+   "name": "Die Welt steht kopf",
+   "sym": "⇅",
+   "richtung": "Bannzauber",
+   "text": "Erst fällt eine Tasse nach oben. Dann ein Buch. Dann schwebst du selbst langsam zur Decke – oder in den Himmel.",
+   "frage": "Warum gilt die Schwerkraft nicht mehr? Wie kommst du wieder auf den Boden?"
+  },
+  {
+   "id": "sit-04-doppelgaenger",
+   "name": "Der Doppelgänger",
+   "sym": "👥",
+   "richtung": "Geisterkunde",
+   "text": "Jemand kommt um die Ecke, der genauso aussieht wie du. Er lächelt – und behauptet vor allen anderen, er sei der Echte.",
+   "frage": "Wer steckt dahinter? Wie beweist du, dass du du bist?"
+  },
+  {
+   "id": "sit-05-tier",
+   "name": "Das sprechende Tier",
+   "sym": "🦀",
+   "richtung": "beides",
+   "text": "Ein Tier sieht dich ganz ernst an. Dann sagt es klar und deutlich: „Du musst mir helfen. Sofort. Sonst ist es zu spät.“",
+   "frage": "Wobei braucht das Tier Hilfe? Warum hat es ausgerechnet dich gefragt?"
+  },
+  {
+   "id": "sit-06-kaestchen",
+   "name": "Das klopfende Kästchen",
+   "sym": "▣",
+   "richtung": "beides",
+   "text": "Vor dir liegt ein kleines Holzkästchen. Auf dem Deckel steht dein Name. Von innen klopft es leise – dreimal.",
+   "frage": "Was ist in dem Kästchen? Öffnest du es? Was passiert dann?"
+  },
+  {
+   "id": "sit-07-schrift",
+   "name": "Die unsichtbare Schrift",
+   "sym": "✍",
+   "richtung": "Geisterkunde",
+   "text": "Wie von einer unsichtbaren Hand erscheinen Buchstaben vor dir, im Staub, im Sand oder auf beschlagenem Glas: „GEH NICHT …“ Dann hört die Schrift auf.",
+   "frage": "Wer schreibt da? Wohin sollst du nicht gehen – und gehst du trotzdem?"
+  },
+  {
+   "id": "sit-08-dreizehn",
+   "name": "Dreizehn Glockenschläge",
+   "sym": "🔔",
+   "richtung": "Bannzauber",
+   "text": "Irgendwo schlägt eine Glocke. Du zählst mit: elf, zwölf … dreizehn. Als der letzte Ton verklingt, sieht alles um dich herum hundert Jahre älter aus.",
+   "frage": "In welcher Zeit bist du gelandet? Wie kommst du zurück?"
+  },
+  {
+   "id": "sit-09-dunkelheit",
+   "name": "Alles Licht erlischt",
+   "sym": "●",
+   "richtung": "Geisterkunde",
+   "text": "Mit einem Schlag gehen alle Lichter aus, sogar Kerzen und Laternen. Es ist stockdunkel. Dann öffnen sich in der Dunkelheit zwei leuchtende Augen.",
+   "frage": "Wem gehören die Augen? Ist das Wesen gefährlich oder hat es Angst?"
+  },
+  {
+   "id": "sit-10-einladung",
+   "name": "Die Einladung um Mitternacht",
+   "sym": "✉",
+   "richtung": "beides",
+   "text": "Ein Brief flattert wie ein Vogel heran und landet vor dir. Darin steht: „Komm heute um Mitternacht. Allein.“ Unterschrieben ist er mit einem Namen, den niemand kennt.",
+   "frage": "Wer hat den Brief geschickt? Gehst du hin, und wen nimmst du trotzdem mit?"
+  }
  ]
 }

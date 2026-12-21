@@ -202,7 +202,7 @@ a{{display:block;background:#fff;border-radius:10px;padding:14px 16px;text-decor
 box-shadow:0 1px 3px #0002;font-size:18px;min-height:56px}}a b{{color:#b5562d;margin-right:6px}}
 </style></head><body><header><h1>Haus Blaugrund · Arbeitsstation</h1>
 <p>Spannend erzählen · Deutsch 5 · Tippe auf ein Material. Du musst nichts ausdrucken.</p></header>
-<main>{''.join(teile)}</main></body></html>"""
+<main><section><h2>Digital</h2><div class=grid><a href="../karten/"><b>✦</b> Schreibkarten · Ort, Figur, Situation · Trio würfeln</a></div></section>{''.join(teile)}</main></body></html>"""
     (ROOT / "stationen").mkdir(exist_ok=True)
     (ROOT / "stationen" / "index.html").write_text(html, encoding="utf-8")
 

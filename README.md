@@ -53,6 +53,8 @@ ausgabe/
     digital/…                    für die Arbeitsstation
   einzeln/                       jedes Material einzeln
 stationen/index.html             Startseite der Arbeitsstationen (iPad)
+karten/index.html                Schreibkarten digital: 10 Orte, 10 Figuren, 10 Situationen, Trio würfeln
+                                 (Daten aus inhalt/karten.json, Bilder in assets/bilder/karten/<id>.jpg)
 ```
 
 ## Pakete
