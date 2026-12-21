@@ -14,7 +14,7 @@ const COL = {bg1: '#12253a', bg2: '#2a4a60', sand: '#e6d3a8', kreide: '#9bd8ff',
              weiss: '#f4f1ea', grau: '#a9bccb', dunkel: '#0d1b28', papier: '#f7f3ea', tinte: '#2b3a46', gruen: '#8fcf9c'};
 let TL = null;
 const IMG = {};
-const BILDER = {ort: 'ort-01-gezeitenpfad', ida: 'fig-01-ida', muschel: 'ort-02-muschelsaal'};
+const BILDER = {ort: 'ort-01-gezeitenpfad', ida: 'fig-01-ida', muschel: 'ort-02-muschelsaal', ereignis: 'sit-01-schatten'};
 
 async function init(timeline) {
   TL = timeline;
@@ -264,7 +264,7 @@ SZ.ziel = (t, D) => {
   bg(t); heading('Dein Ziel', t);
   const merge = ap(t, cs(2), 1.0);
   const pos = [[430, 470], [960, 470], [1490, 470]];
-  const daten = [[IMG.ort, 'A · Ort', 'Gezeitenpfad'], [IMG.ida, 'B · Figur', 'Ida'], [null, 'C · Ereignis', 'Etwas geht schief.']];
+  const daten = [[IMG.ort, 'A · Ort', 'Gezeitenpfad'], [IMG.ida, 'B · Figur', 'Ida'], [IMG.ereignis, 'C · Ereignis', 'Der Schatten läuft davon']];
   for (let i = 0; i < 3; i++) {
     const a = EO((t - (cs(0) + 0.4 + i * 0.45)) / 0.7); if (a <= 0) continue;
     const hl = clamp(1 - Math.abs(t - at(1, 0.15 + i * 0.3)) / 0.8);
@@ -337,7 +337,7 @@ SZ.etappen = (t, D) => {
   const gnX = 1560, gnY = 520;
   if (ph === 0) {
     const a1 = ap(t, cs(1), .6);
-    [[IMG.ort, 'Ort'], [IMG.ida, 'Figur'], [null, 'Ereignis']].forEach((d, i) => card(240 + i * 150, 330 + i * 20, 150, 200, a1, d[0], d[1], '', 0));
+    [[IMG.ort, 'Ort'], [IMG.ida, 'Figur'], [IMG.ereignis, 'Ereignis']].forEach((d, i) => card(240 + i * 150, 330 + i * 20, 150, 200, a1, d[0], d[1], '', 0));
     arrow(560, 360, 650, 360, a1, COL.kreide, ap(t, cs(1) + .6, .5));
     badge(770, 360, 'Idee', ap(t, cs(1) + 1.0, .5), COL.sand, 40);
     badge(770, 470, 'Einleitung', ap(t, at(1, 0.6), .5), COL.sand, 36);
