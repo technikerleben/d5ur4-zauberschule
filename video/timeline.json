@@ -1,21 +1,21 @@
 {
  "einstieg": {
-  "dauer": 14.311,
+  "dauer": 15.345,
   "cues": [
    {
     "start": 0.9,
-    "ende": 3.524,
+    "ende": 3.373,
     "text": "In dieser Reihe lernst du, spannend zu erzählen."
    },
    {
-    "start": 4.274,
-    "ende": 8.883,
+    "start": 4.123,
+    "ende": 8.593,
     "text": "Deine Geschichten spielen in Haus Blaugrund, einer Zauberschule auf einer Nordseeinsel."
    },
    {
-    "start": 9.633,
-    "ende": 13.012,
-    "text": "Du entscheidest, ob es um Bannzauber oder um Geisterkunde geht."
+    "start": 9.343,
+    "ende": 14.045,
+    "text": "Du entscheidest, ob du eine Zaubereigeschichte oder eine Gruselgeschichte schreibst."
    }
   ]
  },

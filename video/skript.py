@@ -5,7 +5,7 @@ SZENEN = [
     ("einstieg", [
         "In dieser Reihe lernst du, spannend zu erzählen.",
         "Deine Geschichten spielen in Haus Blaugrund, einer Zauberschule auf einer Nordseeinsel.",
-        "Du entscheidest, ob es um Bannzauber oder um Geisterkunde geht.",
+        "Du entscheidest, ob du eine Zaubereigeschichte oder eine Gruselgeschichte schreibst.",
     ]),
     ("ziel", [
         "Am Ende kannst du aus drei Karten eine eigene, spannende Geschichte schreiben:",

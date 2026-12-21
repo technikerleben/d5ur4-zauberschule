@@ -243,20 +243,20 @@ SZ.einstieg = (t, D) => {
   const a0 = ap(t, cs(0) - 0.2, 0.9);
   glowtxt('Spannend erzählen', W / 2 - 120, 330 - 20 * (1 - a0), 118, a0);
   txt('Deutsch 5 · Reihe 4', W / 2 - 120, 440, 46, COL.grau, 'center', false, a0);
-  txt('Haus Blaugrund · Hohe Schule für Bannzauber und Geisterkunde', W / 2 - 120, 520, 40, COL.sand, 'center', false, ap(t, cs(1), 0.8));
+  txt('Haus Blaugrund · eine Zauberschule an der Nordsee', W / 2 - 120, 520, 40, COL.sand, 'center', false, ap(t, cs(1), 0.8));
   // zwei Richtungen
   const a2 = ap(t, cs(2), 0.7), a3 = ap(t, cs(2) + 0.9, 0.7);
   if (a2 > 0) { const x = 560, y = 700;
-    ctx.save(); ctx.globalAlpha = a2; ctx.shadowColor = COL.kreide; ctx.shadowBlur = 30; ctx.strokeStyle = COL.kreide; ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.arc(x, y - 10, 46, 0, 7); ctx.stroke(); ctx.beginPath();
-    for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 4 * Math.PI / 5; ctx.lineTo(x + 40 * Math.cos(a), y - 10 + 40 * Math.sin(a)); } ctx.closePath(); ctx.stroke(); ctx.restore();
-    txt('Bannzauber', x, y + 80, 44, COL.weiss, 'center', true, a2); }
+    ctx.save(); ctx.globalAlpha = a2; ctx.shadowColor = COL.kreide; ctx.shadowBlur = 30; ctx.fillStyle = COL.kreide;
+    const funke = (cx, cy, r) => { ctx.beginPath(); for (let i = 0; i < 8; i++) { const an = -Math.PI / 2 + i * Math.PI / 4, rr_ = i % 2 ? r * 0.28 : r; ctx.lineTo(cx + rr_ * Math.cos(an), cy + rr_ * Math.sin(an)); } ctx.closePath(); ctx.fill(); };
+    funke(x - 6, y - 8, 50 + 4 * Math.sin(t * 3)); funke(x + 42, y - 46, 20 + 3 * Math.sin(t * 4 + 1)); funke(x + 40, y + 26, 14 + 2 * Math.sin(t * 5 + 2)); ctx.restore();
+    txt('Zaubereigeschichte', x, y + 80, 44, COL.weiss, 'center', true, a2); }
   if (a3 > 0) { const x = 1040, y = 700;
     ctx.save(); ctx.globalAlpha = a3 * 0.9; ctx.fillStyle = '#e8f0f6'; ctx.shadowColor = '#fff'; ctx.shadowBlur = 30; ctx.beginPath();
     ctx.arc(x, y - 30, 38, Math.PI, 0); ctx.lineTo(x + 38, y + 30);
     for (let i = 0; i < 4; i++) { const xx = x + 38 - (i + 1) * 19; ctx.quadraticCurveTo(xx + 9.5, y + 30 + (i % 2 ? -12 : 12) + Math.sin(t * 4 + i) * 4, xx, y + 30); }
     ctx.closePath(); ctx.fill(); ctx.fillStyle = COL.bg1; ctx.beginPath(); ctx.arc(x - 13, y - 30, 6, 0, 7); ctx.arc(x + 13, y - 30, 6, 0, 7); ctx.fill(); ctx.restore();
-    txt('Geisterkunde', x, y + 80, 44, COL.weiss, 'center', true, a3); }
+    txt('Gruselgeschichte', x, y + 80, 44, COL.weiss, 'center', true, a3); }
   txt('oder', 800, 690, 36, COL.grau, 'center', false, a3);
 };
 
