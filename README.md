@@ -1,0 +1,71 @@
+# D5 UR4 · Spannend erzählen · Haus Blaugrund
+
+Deutsch Jahrgang 5, Reihe 4: **Erzählen (Zauberei und Grusel)** im Übungsrahmen
+**Haus Blaugrund – Hohe Schule für Bannzauber und Geisterkunde**.
+
+Die Kinder wählen ihre Richtung selbst und dürfen jederzeit wechseln:
+**Bannzauber** (Zauberzeichen, Rätsel) oder **Geisterkunde** (Geister, Nebel, Gänsehaut).
+Beide Richtungen nutzen denselben Lernweg, dasselbe Heft und dieselben Pläne.
+Die Lernerfolgskontrolle bleibt wie geplant (Material A/B/C, andere Schule, siehe `d5-jahresplanung/04-spannend-erzaehlen`).
+
+## Prinzip: nicht alles für alle kopieren
+
+Jedes Material hat eine Kennung:
+
+| | Art | Was passiert damit |
+|---|---|---|
+| **K** | Kopie für alle | Nur Blätter, auf denen jedes Kind schreibt. Ein Druckauftrag pro Paket: `ausgabe/paket-N/druck/K_kopie-fuer-alle.pdf` |
+| **B** | Bedarfsstapel | Kleine Auflage im Ablagefach (★-Anfänge, Schreibvorlagen, Wahlaufgaben) |
+| **L** | Leihsatz | Einmal drucken und wiederverwenden: Blaugrund-Heft (Klassensatz, auch für die LEK), Kartensätze, Würfeltabellen |
+| **D** | nur digital | Merkblätter, Mustertexte, Verbliste, Aufgabenkarten, Lösungen · an der Arbeitsstation |
+
+Pro Kind sind das **11 Seiten** (statt rund 30 im Gruselmaterial).
+
+## Bauen
+
+```bash
+pip install playwright pymupdf pillow && python3 -m playwright install chromium
+python3 tools/build.py                 # alles, Kopierliste für 28 Kinder
+python3 tools/build.py --klasse 26     # Kopierliste für 26 Kinder
+python3 tools/build.py 2-7 0-4         # nur diese Materialien (schnell prüfen)
+```
+
+Jeder Lauf prüft jede Seite auf Überlauf und die Mindestschriftgröße
+(K/B ab 12 pt bei 14 pt Grundschrift, D/L ab 10,5 pt; Heft A5 ab 9,8 pt).
+
+## Ausgabe
+
+```
+ausgabe/
+  Kopierliste.pdf / .md          was wie oft gedruckt wird
+  paket-0 … paket-6/
+    druck/K_kopie-fuer-alle.pdf  ein Druckauftrag
+    druck/B_… L_…                Bedarfsstapel, Leihsatz (Heft als Broschüre A4 quer)
+    digital/…                    für die Arbeitsstation
+  einzeln/                       jedes Material einzeln
+stationen/index.html             Startseite der Arbeitsstationen (iPad)
+```
+
+## Pakete
+
+| Paket | Kompetenz | Kern |
+|---|---|---|
+| 0 | Start | Lernweg, Willkommen in Haus Blaugrund, Genre-Vergleich, Blaugrund-Heft |
+| 1 | K1 Material nutzen | Merkblatt Karten → Idee, Schreibkarten (Bilder), Würfeltabellen, Ü1 Einleitung |
+| 2 | K2 Handlung planen | Merkblatt J-W-A-D-D-A-A, Ü2 Mustergeschichte + Bauplan-Bogen, Schreibplan, 6 Anfänge (★) |
+| 3 | K3 Spannung | Merkblatt Spannungsmacher, Ü3 Sinne (Gezeitenpfad), Ü4 Zeitlupe |
+| 4 | K4 anschaulich | Ü5 Profi (Ben in der Grotte), Ü6 wörtliche Rede, Verbliste |
+| 5 | K5 überarbeiten | Checkliste K1–K5, Schreibkonferenz, Feedbackkarte, Schreibvorlagen |
+| 6 | Wahlzeit | Geisterwesen würfeln + Steckbrief, Weltsteckbrief ★★★, Labyrinth, Märchen umformen |
+
+## Aufbau
+
+```
+inhalt/       Inhalte als Python-Daten, ein Modul pro Paket (+ heft.py, karten.json)
+tools/satz.py Satz-Engine: Blöcke → HTML (Andika, Graustufen) → PDF, Prüfungen
+tools/build.py Pakete, Kopierliste, Stationsseite
+assets/       Schrift (Andika, OFL), Kartenbilder (KI-generiert, C. Wegemann)
+planung/      Materialplan und Herkunft
+```
+
+Herkunft und Entscheidungen: [planung/Materialplan.md](planung/Materialplan.md)

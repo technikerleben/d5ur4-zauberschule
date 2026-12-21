@@ -1,0 +1,206 @@
+{
+ "orte": [
+  {
+   "id": "ort-01-gezeitenpfad",
+   "name": "Der Gezeitenpfad",
+   "wo": "zwischen Sturmfels und Blaugrund",
+   "sym": "〰",
+   "weiss": "Eine schmale Sandbank, die nur bei Ebbe aus dem Meer auftaucht. Sie ist der einzige Weg zur Schule.",
+   "unheimlich": "Bei Nebel verschwindet der Pfad. Manche sagen, er führe dann woandershin.",
+   "sinne": "Stiefel schmatzen im nassen Sand · Wasser gluckert in den Prielen · es riecht nach Salz und Tang · kalter Wind im Gesicht"
+  },
+  {
+   "id": "ort-02-muschelsaal",
+   "name": "Der Muschelsaal",
+   "wo": "Haus Blaugrund",
+   "sym": "🐚",
+   "weiss": "Der große Speisesaal. Das Gewölbe ist mit Tausenden Muscheln besetzt, die im Kerzenlicht schimmern.",
+   "unheimlich": "Hält man eine Muschel ans Ohr, hört man manchmal Stimmen statt Meeresrauschen.",
+   "sinne": "Duft nach Tee, Butter und Kerzenwachs · Tassen klirren · Stimmengewirr · alles glitzert"
+  },
+  {
+   "id": "ort-03-lichtkammer",
+   "name": "Die Lichtkammer",
+   "wo": "Spitze des Leuchtturms",
+   "sym": "✸",
+   "weiss": "Hier brennt das Licht, das den Bann über Blaugrund hält. Nur die Schulleiterin hat einen Schlüssel.",
+   "unheimlich": "Nachts flackert das Licht manchmal in einem Muster, als wolle es etwas sagen.",
+   "sinne": "Das Licht summt leise · der Wind heult um den Turm · das Eisengeländer ist eiskalt · die Gläser sind warm"
+  },
+  {
+   "id": "ort-04-fluesterarchiv",
+   "name": "Das Flüsterarchiv",
+   "wo": "Haus Blaugrund, unter dem Reetdach",
+   "sym": "📜",
+   "weiss": "Die Bibliothek der Schule. Die Bücher flüstern ihren Titel, wenn man an ihnen vorbeigeht.",
+   "unheimlich": "Eine Regalreihe ist mit einer schweren Kette abgesperrt. Von dort kommt manchmal ein Seufzen.",
+   "sinne": "Geruch nach altem Papier und Staub · Seiten rascheln · leises Flüstern · Leitern knarren"
+  },
+  {
+   "id": "ort-05-nebelgarten",
+   "name": "Der Nebelgarten",
+   "wo": "Haus Blaugrund",
+   "sym": "❦",
+   "weiss": "Ein altes Gewächshaus aus Eisen und Glas voller Zauberkräuter. Es ist immer warm und feucht.",
+   "unheimlich": "Eine Ranke wächst jede Nacht ein Stück weiter, obwohl niemand sie gießt.",
+   "sinne": "Feuchte Wärme auf der Haut · beschlagene Scheiben · Geruch nach nasser Erde · es tropft von den Blättern"
+  },
+  {
+   "id": "ort-06-tropfsteingrotte",
+   "name": "Die Tropfsteingrotte",
+   "wo": "unter Haus Blaugrund",
+   "sym": "◭",
+   "weiss": "Höhlen unter der Schule, die nur bei Ebbe trocken sind. An den Wänden sind alte Zauberzeichen.",
+   "unheimlich": "Wer die Flut vergisst, sitzt fest. Manchmal leuchten die alten Zeichen von selbst.",
+   "sinne": "Wasser tropft · jeder Schritt hallt · der Stein ist kalt und glitschig · es riecht nach Tang"
+  },
+  {
+   "id": "ort-07-schlafturm",
+   "name": "Der Schlafturm",
+   "wo": "Haus Blaugrund",
+   "sym": "☾",
+   "weiss": "Hier schlafen die Kinder, je vier in einem Zimmer, mit Blick aufs Meer.",
+   "unheimlich": "Im obersten Flur ist eine Tür zugemauert. Trotzdem hört man dahinter Schritte.",
+   "sinne": "Möwen kreischen am Morgen · Dielen knarren · der Wind rüttelt am Fenster · warme, schwere Decken"
+  },
+  {
+   "id": "ort-08-versiegelter-fluegel",
+   "name": "Der versiegelte Flügel",
+   "wo": "Haus Blaugrund",
+   "sym": "⛓",
+   "weiss": "Ein Teil des Hauses, dessen Türen mit Bannzeichen verschlossen sind. Niemand spricht darüber.",
+   "unheimlich": "Manchmal steht dort oben ein Fenster offen, obwohl niemand hineinkommt.",
+   "sinne": "Dicker Staub · ein kalter Luftzug unter der Tür · völlige Stille · ein leises Summen"
+  },
+  {
+   "id": "ort-09-hafen",
+   "name": "Der Hafen im Unterland",
+   "wo": "Insel Sturmfels",
+   "sym": "⚓",
+   "weiss": "Bunte Fischerbuden, kleine Boote und die Bäckerei. Hier kommen die neuen Kinder mit dem Boot an.",
+   "unheimlich": "Nachts liegt manchmal ein Boot am Steg, das niemandem gehört.",
+   "sinne": "Geruch nach Fisch und frischem Brot · Möwengeschrei · Taue klappern an den Masten · Wellen schwappen an die Mauer"
+  },
+  {
+   "id": "ort-10-vogelfelsen",
+   "name": "Vogelfelsen und Langer Jan",
+   "wo": "Steilküste von Sturmfels",
+   "sym": "⛰",
+   "weiss": "An der roten Klippe brüten Tausende Seevögel. Davor ragt eine Felsnadel aus dem Meer, der Lange Jan.",
+   "unheimlich": "Bei Sturm sieht es manchmal so aus, als stünde jemand oben auf dem Langen Jan.",
+   "sinne": "Ohrenbetäubendes Kreischen · Gischt spritzt bis nach oben · der Wind zerrt an der Jacke · es riecht nach Fisch"
+  }
+ ],
+ "figuren": [
+  {
+   "id": "fig-01-ida",
+   "name": "Ida",
+   "rolle": "10 Jahre · neu in Haus Blaugrund",
+   "sym": "✎",
+   "aussehen": "dunkelblonde Zöpfe, Sommersprossen, gelbe Regenjacke, abgewetzter brauner Koffer",
+   "staerke": "mutig, gibt nicht auf",
+   "schwaeche": "zeichnet ihre Bannzeichen oft zu schnell und damit falsch",
+   "geheimnis": "Ihr Vater hat ihr ein Stück Kreide geschenkt, „nur für den Notfall“. Woher hat er sie?",
+   "sagt": "„Wir schaffen das. Irgendwie.“"
+  },
+  {
+   "id": "fig-02-noor",
+   "name": "Noor",
+   "rolle": "10 Jahre · neu in Haus Blaugrund",
+   "sym": "📖",
+   "aussehen": "dunkle Locken, runde Brille, dicker roter Wollschal, grauer Mantel",
+   "staerke": "liest alles und weiß fast immer eine Lösung aus einem Buch",
+   "schwaeche": "hat Angst im Dunkeln",
+   "geheimnis": "Sie versteht als Einzige, was die Bücher im Flüsterarchiv wirklich flüstern.",
+   "sagt": "„Dazu habe ich mal etwas gelesen …“"
+  },
+  {
+   "id": "fig-03-ben",
+   "name": "Ben",
+   "rolle": "11 Jahre · neu in Haus Blaugrund",
+   "sym": "☺",
+   "aussehen": "groß, grüne Strickmütze, blaue Windjacke, Seesack über der Schulter",
+   "staerke": "bringt alle zum Lachen, auch in schlimmen Momenten",
+   "schwaeche": "nimmt Regeln nicht ernst",
+   "geheimnis": "Er schreibt nachts heimlich Briefe an jemanden, „der im Leuchtturm wohnt“.",
+   "sagt": "„Echt jetzt? Na gut, ich bin dabei!“"
+  },
+  {
+   "id": "fig-04-emre",
+   "name": "Emre",
+   "rolle": "11 Jahre · seit einem Jahr in Haus Blaugrund",
+   "sym": "🗝",
+   "aussehen": "wilde schwarze Locken, dicker Strickpullover, fast immer eine Tasse Tee in der Hand",
+   "staerke": "kennt jede Abkürzung und alle Gezeitenzeiten auswendig",
+   "schwaeche": "redet, bevor er nachdenkt",
+   "geheimnis": "Er hat einen Schlüssel aus Treibholz gefunden, der in keine bekannte Tür passt.",
+   "sagt": "„Neu, was? Wartet’s ab.“"
+  },
+  {
+   "id": "fig-05-alva-sturmfels",
+   "name": "Alva Sturmfels",
+   "rolle": "Schulleiterin",
+   "sym": "✦",
+   "aussehen": "sehr alt, klein und zierlich, weißes Haar im Knoten, dicker grauer Wollschal, sehr helle Augen",
+   "staerke": "weiß fast alles über die Inseln",
+   "schwaeche": "sagt nie mehr als nötig",
+   "geheimnis": "Jeden Abend verlässt sie für eine Stunde die Schule. Wohin?",
+   "sagt": "„Moin. Und nun seht richtig hin.“"
+  },
+  {
+   "id": "fig-06-herr-knarr",
+   "name": "Herr Knarr",
+   "rolle": "Hausmeister und Leuchtturmwärter",
+   "sym": "⚒",
+   "aussehen": "grauer Vollbart, dunkelblauer Fischerpullover, Schirmmütze, alte Messinglaterne",
+   "staerke": "kann alles reparieren, sogar Zauberei",
+   "schwaeche": "brummig, misstraut den Kindern",
+   "geheimnis": "Er spricht mit dem Leuchtturmlicht, als wäre es eine Person.",
+   "sagt": "„Moin. Ihr seid spät. Die Flut kommt.“"
+  },
+  {
+   "id": "fig-07-wiebke",
+   "name": "Wiebke Janssen",
+   "rolle": "Bäckerin im Unterland von Sturmfels",
+   "sym": "🥨",
+   "aussehen": "kräftig, Mehl an den Armen, blau-weiß gestreifte Schürze, rote Haare unter einem Kopftuch",
+   "staerke": "kennt jeden auf der Insel und steckt Kindern heimlich Rosinenbrötchen zu",
+   "schwaeche": "furchtbar neugierig",
+   "geheimnis": "Ihre Großmutter war Schülerin in Haus Blaugrund. Und sie selbst?",
+   "sagt": "„Na, min Deern, wieder die Flut verpasst?“"
+  },
+  {
+   "id": "fig-08-kompass",
+   "name": "Kompass",
+   "rolle": "der Schulkater",
+   "sym": "🐾",
+   "aussehen": "getigert, mit einem weißen Fleck in Pfeilform auf der Stirn",
+   "staerke": "findet immer den Weg, auch im dichtesten Nebel",
+   "schwaeche": "lässt sich nichts befehlen",
+   "geheimnis": "Wo Kompass sitzt, passiert bald etwas.",
+   "sagt": "„Mrrrau.“ (Mehr sagt er nicht.)"
+  },
+  {
+   "id": "fig-09-nebelkind",
+   "name": "Das Nebelkind",
+   "rolle": "ein Geist am Gezeitenpfad",
+   "sym": "☁",
+   "aussehen": "blasse, durchscheinende Kindergestalt, erscheint nur bei Nebel",
+   "staerke": "kann durch Wände gehen",
+   "schwaeche": "kann nicht sprechen, nur zeigen",
+   "geheimnis": "Es scheint etwas zu suchen.",
+   "sagt": "… (Es spricht nicht. Es zeigt nur.)"
+  },
+  {
+   "id": "fig-10-der-kapitaen",
+   "name": "Der Kapitän",
+   "rolle": "Seemannsgeist im Muschelsaal",
+   "sym": "⚓",
+   "aussehen": "freundlicher, durchscheinender alter Seemann in altmodischer Jacke und Mütze",
+   "staerke": "kennt alle Geschichten der Schule",
+   "schwaeche": "vergisst ständig, dass er ein Geist ist, und will Tee trinken",
+   "geheimnis": "Seinen vollen Namen kennt niemand. Und das ist auch besser so.",
+   "sagt": "„Ahoi, ihr Landratten! Zu meiner Zeit …“"
+  }
+ ]
+}
