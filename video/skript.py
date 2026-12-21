@@ -1,0 +1,70 @@
+"""Sprechertext des Erklärvideos. Jede Szene ist eine Liste von Sätzen.
+Ein Satz ist entweder ein Text (gesprochen = Untertitel) oder ein Paar (gesprochen, Untertitel)."""
+
+SZENEN = [
+    ("einstieg", [
+        "In dieser Reihe lernst du, spannend zu erzählen.",
+        "Deine Geschichten spielen in Haus Blaugrund, einer Zauberschule auf einer Nordseeinsel.",
+        "Du entscheidest, ob es um Bannzauber oder um Geisterkunde geht.",
+    ]),
+    ("ziel", [
+        "Am Ende kannst du aus drei Karten eine eigene, spannende Geschichte schreiben:",
+        "aus einem Ort, einer Figur und einem Ereignis, bei dem etwas schiefgeht.",
+        "Du planst die Geschichte, schreibst sie und überarbeitest sie.",
+    ]),
+    ("ablauf", [
+        "Der Weg dorthin hat drei Etappen.",
+        "Jede Etappe schließt du, wie du es kennst, mit einem Gelingensnachweis ab.",
+        "Danach schreibst du die Klassenarbeit. Dafür gibt es mindestens zwei Termine zur Wahl.",
+        "Nach der Klassenarbeit beginnt die Wahlzeit.",
+    ]),
+    ("etappe", [
+        "Jede Etappe läuft gleich ab.",
+        "Zuerst liest du das Merkblatt an der Station.",
+        "Dann bearbeitest du die Pflichtaufgaben. Das sind die mit dem Kästchen.",
+        "Aufgaben mit einem Kreis sind Übungen. Die machst du, wenn du noch mehr üben willst.",
+        "Wenn du dich sicher fühlst, machst du den Gelingensnachweis auf Papier.",
+        "Reicht es noch nicht, übst du gezielt und machst ihn noch einmal, mit neuem Material.",
+        "Erst dann geht es mit der nächsten Etappe weiter.",
+    ]),
+    ("etappen", [
+        "Etappe eins: Idee und Plan.",
+        "Du lernst, aus Ort, Figur und Ereignis eine Idee zu entwickeln und eine Einleitung zu schreiben.",
+        ("Dann planst du deine Geschichte mit dem Spannungsbogen, den du aus dem Märchen kennst: Jott, We, A, De, De, A, A.",
+         "Dann planst du deine Geschichte mit dem Spannungsbogen, den du aus dem Märchen kennst: J-W-A-D-D-A-A."),
+        "Im Gelingensnachweis bekommst du neue Karten und schreibst dazu einen Schreibplan.",
+        "Etappe zwei: Spannend und anschaulich erzählen.",
+        "Du lernst, wie Geräusche, Sinne und ein Höhepunkt in Zeitlupe Spannung machen.",
+        "Und du übst treffende Wörter und wörtliche Rede.",
+        "Im Gelingensnachweis machst du aus einer langweiligen Stelle eine spannende, mit wörtlicher Rede.",
+        "Etappe drei: Schreiben und überarbeiten.",
+        "Du schreibst deine Geschichte nach deinem Plan, prüfst sie mit der Checkliste und überarbeitest sie in einer Schreibkonferenz.",
+        "Deine überarbeitete Geschichte ist der dritte Gelingensnachweis.",
+    ]),
+    ("stufen", [
+        "Bei jeder Pflichtaufgabe wählst du deine Stufe.",
+        "Ein Stern: mit vielen Hilfen. Zwei Sterne: mit einigen Hilfen. Drei Sterne: mit wenig Vorgaben.",
+        "Die Sterne sagen nicht, wie gut du bist. Sie sagen, wie viel Hilfe du dir nimmst.",
+        "Auf jeder Stufe kannst du eine sehr gute Geschichte schreiben.",
+        "Hilfe findest du im Blaugrund-Heft, auf den Stufenkarten an der Station und bei deinem Lernbuddy.",
+    ]),
+    ("arbeit", [
+        "Die Klassenarbeit schreibst du wieder an einem Wahltermin. Es gibt mindestens zwei Termine.",
+        "Anmelden kannst du dich, wenn du alle drei Gelingensnachweise geschafft hast.",
+        "Du bekommst ein Materialpaket mit drei neuen Karten: einem Ort, einer Figur und einem Ereignis.",
+        "Daraus schreibst du eine spannende Geschichte. Darauf kommt es an:",
+        "Erstens: Sieh dir die Karten genau an.",
+        "Zweitens: Schreibe einen kurzen Schreibplan.",
+        "Drittens: Schreibe eine zusammenhängende, spannende Geschichte.",
+        "Viertens: Nutze die Informationen von den Karten sichtbar.",
+        "Fünftens: Baue einen erkennbaren Höhepunkt ein.",
+        "Sechstens: Nutze passende wörtliche Rede.",
+        "Und siebtens: Prüfe und verbessere deinen Text am Ende.",
+        "Das Blaugrund-Heft darfst du benutzen.",
+    ]),
+    ("schluss", [
+        "Du kennst jetzt den Weg.",
+        "Starte mit Etappe eins. Jede Etappe endet mit einem Gelingensnachweis.",
+        "Und nach der Klassenarbeit wartet die Wahlzeit auf dich.",
+    ]),
+]

@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+video/voice/
+video/szenen/
+video/audio/*_[0-9][0-9].wav

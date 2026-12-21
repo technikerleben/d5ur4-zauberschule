@@ -1,0 +1,282 @@
+{
+ "einstieg": {
+  "dauer": 14.311,
+  "cues": [
+   {
+    "start": 0.9,
+    "ende": 3.524,
+    "text": "In dieser Reihe lernst du, spannend zu erzählen."
+   },
+   {
+    "start": 4.274,
+    "ende": 8.883,
+    "text": "Deine Geschichten spielen in Haus Blaugrund, einer Zauberschule auf einer Nordseeinsel."
+   },
+   {
+    "start": 9.633,
+    "ende": 13.012,
+    "text": "Du entscheidest, ob es um Bannzauber oder um Geisterkunde geht."
+   }
+  ]
+ },
+ "ziel": {
+  "dauer": 15.612,
+  "cues": [
+   {
+    "start": 0.9,
+    "ende": 5.138,
+    "text": "Am Ende kannst du aus drei Karten eine eigene, spannende Geschichte schreiben:"
+   },
+   {
+    "start": 5.888,
+    "ende": 10.323,
+    "text": "aus einem Ort, einer Figur und einem Ereignis, bei dem etwas schiefgeht."
+   },
+   {
+    "start": 11.073,
+    "ende": 14.312,
+    "text": "Du planst die Geschichte, schreibst sie und überarbeitest sie."
+   }
+  ]
+ },
+ "ablauf": {
+  "dauer": 17.836,
+  "cues": [
+   {
+    "start": 0.9,
+    "ende": 3.141,
+    "text": "Der Weg dorthin hat drei Etappen."
+   },
+   {
+    "start": 3.891,
+    "ende": 7.757,
+    "text": "Jede Etappe schließt du, wie du es kennst, mit einem Gelingensnachweis ab."
+   },
+   {
+    "start": 8.507,
+    "ende": 13.058,
+    "text": "Danach schreibst du die Klassenarbeit. Dafür gibt es mindestens zwei Termine zur Wahl."
+   },
+   {
+    "start": 13.808,
+    "ende": 16.536,
+    "text": "Nach der Klassenarbeit beginnt die Wahlzeit."
+   }
+  ]
+ },
+ "etappe": {
+  "dauer": 28.921,
+  "cues": [
+   {
+    "start": 0.9,
+    "ende": 2.433,
+    "text": "Jede Etappe läuft gleich ab."
+   },
+   {
+    "start": 3.183,
+    "ende": 5.551,
+    "text": "Zuerst liest du das Merkblatt an der Station."
+   },
+   {
+    "start": 6.301,
+    "ende": 9.645,
+    "text": "Dann bearbeitest du die Pflichtaufgaben. Das sind die mit dem Kästchen."
+   },
+   {
+    "start": 10.395,
+    "ende": 14.296,
+    "text": "Aufgaben mit einem Kreis sind Übungen. Die machst du, wenn du noch mehr üben willst."
+   },
+   {
+    "start": 15.046,
+    "ende": 18.425,
+    "text": "Wenn du dich sicher fühlst, machst du den Gelingensnachweis auf Papier."
+   },
+   {
+    "start": 19.175,
+    "ende": 24.423,
+    "text": "Reicht es noch nicht, übst du gezielt und machst ihn noch einmal, mit neuem Material."
+   },
+   {
+    "start": 25.173,
+    "ende": 27.623,
+    "text": "Erst dann geht es mit der nächsten Etappe weiter."
+   }
+  ]
+ },
+ "etappen": {
+  "dauer": 56.79,
+  "cues": [
+   {
+    "start": 0.9,
+    "ende": 3.21,
+    "text": "Etappe eins: Idee und Plan."
+   },
+   {
+    "start": 3.96,
+    "ende": 9.951,
+    "text": "Du lernst, aus Ort, Figur und Ereignis eine Idee zu entwickeln und eine Einleitung zu schreiben."
+   },
+   {
+    "start": 10.701,
+    "ende": 17.841,
+    "text": "Dann planst du deine Geschichte mit dem Spannungsbogen, den du aus dem Märchen kennst: J-W-A-D-D-A-A."
+   },
+   {
+    "start": 18.591,
+    "ende": 22.863,
+    "text": "Im Gelingensnachweis bekommst du neue Karten und schreibst dazu einen Schreibplan."
+   },
+   {
+    "start": 23.613,
+    "ende": 26.585,
+    "text": "Etappe zwei: Spannend und anschaulich erzählen."
+   },
+   {
+    "start": 27.335,
+    "ende": 31.805,
+    "text": "Du lernst, wie Geräusche, Sinne und ein Höhepunkt in Zeitlupe Spannung machen."
+   },
+   {
+    "start": 32.555,
+    "ende": 35.249,
+    "text": "Und du übst treffende Wörter und wörtliche Rede."
+   },
+   {
+    "start": 35.999,
+    "ende": 40.91,
+    "text": "Im Gelingensnachweis machst du aus einer langweiligen Stelle eine spannende, mit wörtlicher Rede."
+   },
+   {
+    "start": 41.66,
+    "ende": 44.075,
+    "text": "Etappe drei: Schreiben und überarbeiten."
+   },
+   {
+    "start": 44.825,
+    "ende": 51.083,
+    "text": "Du schreibst deine Geschichte nach deinem Plan, prüfst sie mit der Checkliste und überarbeitest sie in einer Schreibkonferenz."
+   },
+   {
+    "start": 51.833,
+    "ende": 55.49,
+    "text": "Deine überarbeitete Geschichte ist der dritte Gelingensnachweis."
+   }
+  ]
+ },
+ "stufen": {
+  "dauer": 27.445,
+  "cues": [
+   {
+    "start": 0.9,
+    "ende": 3.605,
+    "text": "Bei jeder Pflichtaufgabe wählst du deine Stufe."
+   },
+   {
+    "start": 4.355,
+    "ende": 10.996,
+    "text": "Ein Stern: mit vielen Hilfen. Zwei Sterne: mit einigen Hilfen. Drei Sterne: mit wenig Vorgaben."
+   },
+   {
+    "start": 11.746,
+    "ende": 16.135,
+    "text": "Die Sterne sagen nicht, wie gut du bist. Sie sagen, wie viel Hilfe du dir nimmst."
+   },
+   {
+    "start": 16.885,
+    "ende": 19.799,
+    "text": "Auf jeder Stufe kannst du eine sehr gute Geschichte schreiben."
+   },
+   {
+    "start": 20.549,
+    "ende": 26.145,
+    "text": "Hilfe findest du im Blaugrund-Heft, auf den Stufenkarten an der Station und bei deinem Lernbuddy."
+   }
+  ]
+ },
+ "arbeit": {
+  "dauer": 50.632,
+  "cues": [
+   {
+    "start": 0.9,
+    "ende": 5.184,
+    "text": "Die Klassenarbeit schreibst du wieder an einem Wahltermin. Es gibt mindestens zwei Termine."
+   },
+   {
+    "start": 5.934,
+    "ende": 9.498,
+    "text": "Anmelden kannst du dich, wenn du alle drei Gelingensnachweise geschafft hast."
+   },
+   {
+    "start": 10.248,
+    "ende": 16.088,
+    "text": "Du bekommst ein Materialpaket mit drei neuen Karten: einem Ort, einer Figur und einem Ereignis."
+   },
+   {
+    "start": 16.838,
+    "ende": 19.949,
+    "text": "Daraus schreibst du eine spannende Geschichte. Darauf kommt es an:"
+   },
+   {
+    "start": 20.699,
+    "ende": 23.218,
+    "text": "Erstens: Sieh dir die Karten genau an."
+   },
+   {
+    "start": 23.968,
+    "ende": 26.847,
+    "text": "Zweitens: Schreibe einen kurzen Schreibplan."
+   },
+   {
+    "start": 27.597,
+    "ende": 31.01,
+    "text": "Drittens: Schreibe eine zusammenhängende, spannende Geschichte."
+   },
+   {
+    "start": 31.76,
+    "ende": 35.115,
+    "text": "Viertens: Nutze die Informationen von den Karten sichtbar."
+   },
+   {
+    "start": 35.865,
+    "ende": 39.058,
+    "text": "Fünftens: Baue einen erkennbaren Höhepunkt ein."
+   },
+   {
+    "start": 39.808,
+    "ende": 42.397,
+    "text": "Sechstens: Nutze passende wörtliche Rede."
+   },
+   {
+    "start": 43.147,
+    "ende": 46.723,
+    "text": "Und siebtens: Prüfe und verbessere deinen Text am Ende."
+   },
+   {
+    "start": 47.473,
+    "ende": 49.331,
+    "text": "Das Blaugrund-Heft darfst du benutzen."
+   }
+  ]
+ },
+ "schluss": {
+  "dauer": 12.175,
+  "cues": [
+   {
+    "start": 0.9,
+    "ende": 2.015,
+    "text": "Du kennst jetzt den Weg."
+   },
+   {
+    "start": 2.765,
+    "ende": 7.003,
+    "text": "Starte mit Etappe eins. Jede Etappe endet mit einem Gelingensnachweis."
+   },
+   {
+    "start": 7.753,
+    "ende": 10.876,
+    "text": "Und nach der Klassenarbeit wartet die Wahlzeit auf dich."
+   }
+  ]
+ }
+}

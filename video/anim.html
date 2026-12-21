@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Andika';font-weight:400;src:url(../assets/fonts/andika-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Andika';font-weight:700;src:url(../assets/fonts/andika-latin-700-normal.woff2) format('woff2')}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const W = 1920, H = 1080;
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const COL = {bg1: '#12253a', bg2: '#2a4a60', sand: '#e6d3a8', kreide: '#9bd8ff', rost: '#d8743f',
+             weiss: '#f4f1ea', grau: '#a9bccb', dunkel: '#0d1b28', papier: '#f7f3ea', tinte: '#2b3a46', gruen: '#8fcf9c'};
+let TL = null;
+const IMG = {};
+const BILDER = {ort: 'ort-01-gezeitenpfad', ida: 'fig-01-ida', muschel: 'ort-02-muschelsaal'};
+
+async function init(timeline) {
+  TL = timeline;
+  await Promise.all(Object.entries(BILDER).map(([k, n]) => new Promise(res => {
+    const im = new Image(); im.onload = () => { IMG[k] = im; res(); }; im.onerror = res;
+    im.src = `../assets/bilder/karten/${n}.jpg`;
+  })));
+  await document.fonts.load('400 40px Andika'); await document.fonts.load('700 40px Andika');
+  return Object.keys(IMG).length;
+}
+
+// ---------------------------------------------------------------- Hilfen
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const E = x => { x = clamp(x); return 0.5 - 0.5 * Math.cos(Math.PI * x); };
+const EO = x => { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+const ap = (t, t0, d = 0.6) => E((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+let C = [];
+const cs = i => C[Math.min(i, C.length - 1)].start;
+const at = (i, f) => { const c = C[Math.min(i, C.length - 1)]; return c.start + f * (c.ende - c.start); };
+
+function font(size, bold) { ctx.font = `${bold ? 700 : 400} ${size}px Andika, sans-serif`; }
+function txt(s, x, y, size, col = COL.weiss, align = 'center', bold = false, alpha = 1) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha; font(size, bold); ctx.fillStyle = col; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.fillText(s, x, y); ctx.restore();
+}
+function glowtxt(s, x, y, size, alpha = 1, bold = true) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.shadowColor = COL.kreide; ctx.shadowBlur = 28;
+  txt(s, x, y, size, COL.weiss, 'center', bold); ctx.restore();
+}
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function star(cx, cy, r, col = COL.sand, alpha = 1) {
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr_ = i % 2 ? r * 0.45 : r; ctx.lineTo(cx + rr_ * Math.cos(a), cy + rr_ * Math.sin(a)); }
+  ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.restore();
+}
+function stars(n, cx, cy, r, col, alpha) { const g = r * 2.3; for (let i = 0; i < n; i++) star(cx + (i - (n - 1) / 2) * g, cy, r, col, alpha); }
+function check(x, y, s, col = COL.gruen, alpha = 1, k = 1) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.strokeStyle = col; ctx.lineWidth = s * 0.18; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); const p = [[x - s * .45, y], [x - s * .12, y + s * .32], [x + s * .5, y - s * .38]];
+  ctx.moveTo(...p[0]); const k1 = clamp(k * 2), k2 = clamp(k * 2 - 1);
+  ctx.lineTo(lerp(p[0][0], p[1][0], k1), lerp(p[0][1], p[1][1], k1));
+  if (k2 > 0) ctx.lineTo(lerp(p[1][0], p[2][0], k2), lerp(p[1][1], p[2][1], k2));
+  ctx.stroke(); ctx.restore();
+}
+function arrow(x1, y1, x2, y2, alpha = 1, col = COL.grau, k = 1, w = 6) {
+  if (alpha <= 0 || k <= 0) return;
+  const x = lerp(x1, x2, k), y = lerp(y1, y2, k), a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x - Math.cos(a) * 10, y - Math.sin(a) * 10); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 24 * Math.cos(a - .45), y - 24 * Math.sin(a - .45));
+  ctx.lineTo(x - 24 * Math.cos(a + .45), y - 24 * Math.sin(a + .45)); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function flag(x, y, h, alpha = 1, col = COL.rost, rise = 1, label = '') {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.strokeStyle = COL.weiss; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - h); ctx.stroke();
+  const fy = y - h + (1 - rise) * (h - 40);
+  ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x, fy); ctx.lineTo(x + h * 0.55, fy + h * 0.17); ctx.lineTo(x, fy + h * 0.34); ctx.closePath(); ctx.fill();
+  if (label) txt(label, x + h * 0.2, fy + h * 0.17, h * 0.17, COL.weiss, 'center', true);
+  ctx.restore();
+}
+function paper(x, y, w, h, alpha = 1, opts = {}) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y); ctx.rotate(opts.rot || 0);
+  ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
+  rr(-w / 2, -h / 2, w, h, 10); ctx.fillStyle = COL.papier; ctx.fill(); ctx.shadowColor = 'transparent';
+  let top = -h / 2 + 30;
+  if (opts.titel) { txt(opts.titel, 0, top + 6, opts.ts || 34, COL.tinte, 'center', true); top += 54; }
+  const n = opts.lines ?? 6, k = opts.write ?? 1;
+  for (let i = 0; i < n; i++) {
+    const ly = top + i * ((h - (top + h / 2) - 30) / Math.max(1, n));
+    ctx.strokeStyle = '#c9c2b2'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-w / 2 + 30, ly + 22); ctx.lineTo(w / 2 - 30, ly + 22); ctx.stroke();
+    const kk = clamp(k * n - i);
+    if (kk > 0) { ctx.strokeStyle = opts.ink || COL.tinte; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      const len = (w - 60) * (i === n - 1 ? 0.55 : 0.86 - 0.08 * (i % 3)) * kk;
+      ctx.beginPath(); ctx.moveTo(-w / 2 + 34, ly + 12);
+      for (let s = 0; s <= len; s += 14) ctx.lineTo(-w / 2 + 34 + s, ly + 12 + Math.sin(s * 0.21 + i) * 3);
+      ctx.stroke(); }
+  }
+  ctx.restore();
+}
+function card(x, y, w, h, alpha, img, label, sub, glow = 0) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x, y);
+  if (glow > 0) { ctx.shadowColor = COL.kreide; ctx.shadowBlur = 50 * glow; } else { ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 24; }
+  rr(-w / 2, -h / 2, w, h, 18); ctx.fillStyle = COL.papier; ctx.fill(); ctx.shadowColor = 'transparent';
+  if (glow > 0) { ctx.lineWidth = 6; ctx.strokeStyle = COL.kreide; ctx.globalAlpha *= glow; ctx.stroke(); ctx.globalAlpha /= glow; }
+  const ih = h * 0.62;
+  if (img) { ctx.save(); rr(-w / 2 + 16, -h / 2 + 16, w - 32, ih, 12); ctx.clip();
+    const s = Math.max((w - 32) / img.width, ih / img.height); const iw = img.width * s, ihh = img.height * s;
+    ctx.drawImage(img, -iw / 2, -h / 2 + 16 + ih / 2 - ihh / 2, iw, ihh); ctx.restore(); }
+  else { rr(-w / 2 + 16, -h / 2 + 16, w - 32, ih, 12); ctx.fillStyle = '#3a5568'; ctx.fill();
+    txt('!', 0, -h / 2 + 16 + ih / 2, ih * 0.6, COL.rost, 'center', true); }
+  txt(label, 0, h / 2 - h * 0.25, h * 0.085, COL.tinte, 'center', true);
+  if (sub) txt(sub, 0, h / 2 - h * 0.12, h * 0.062, '#55636e', 'center');
+  ctx.restore();
+}
+function ipad(x, y, w, h, alpha = 1) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha; rr(x - w / 2, y - h / 2, w, h, 22); ctx.fillStyle = '#1b1f24'; ctx.fill();
+  rr(x - w / 2 + 14, y - h / 2 + 14, w - 28, h - 28, 10); ctx.fillStyle = '#eef2f5'; ctx.fill();
+  ctx.fillStyle = '#2f4858'; ctx.fillRect(x - w / 2 + 14, y - h / 2 + 14, w - 28, h * 0.16);
+  for (let i = 0; i < 3; i++) { rr(x - w / 2 + 30, y - h / 2 + h * 0.26 + i * h * 0.2, w - 60, h * 0.14, 6); ctx.fillStyle = '#fff'; ctx.fill(); }
+  ctx.restore();
+}
+function calendar(x, y, w, h, alpha = 1, mark = 1) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha; rr(x - w / 2, y - h / 2, w, h, 14); ctx.fillStyle = COL.papier; ctx.fill();
+  ctx.fillStyle = COL.rost; ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h * 0.22, [14, 14, 0, 0]); ctx.fill();
+  const cols = 5, rows = 3, cw = (w - 40) / cols, ch = (h * 0.78 - 30) / rows;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const cx = x - w / 2 + 20 + c * cw + cw / 2, cy = y - h / 2 + h * 0.22 + 15 + r * ch + ch / 2;
+    const special = (r === 1 && c === 1) || (r === 2 && c === 3);
+    if (special && mark > 0) { ctx.save(); ctx.globalAlpha *= mark; ctx.beginPath(); ctx.arc(cx, cy, Math.min(cw, ch) * 0.42, 0, 7); ctx.fillStyle = COL.kreide; ctx.fill(); ctx.restore(); }
+    ctx.fillStyle = special && mark > 0.5 ? COL.dunkel : '#b8b0a0'; ctx.beginPath(); ctx.arc(cx, cy, 5, 0, 7); ctx.fill();
+  }
+  ctx.restore();
+}
+function head(x, y, r, col, alpha = 1) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y - r * 0.9, r * 0.55, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x, y + r * 0.55, r, r * 0.7, 0, Math.PI, 0); ctx.fill(); ctx.restore();
+}
+function badge(x, y, text, alpha, col = COL.kreide, size = 40) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha; font(size, true); const w = ctx.measureText(text).width + 70;
+  rr(x - w / 2, y - size * 0.95, w, size * 1.9, size * 0.95); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = col; ctx.stroke(); txt(text, x, y, size, COL.weiss, 'center', true); ctx.restore();
+}
+function box(x, y, w, h, alpha, dashed = false, col = COL.grau) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha *= alpha; rr(x - w / 2, y - h / 2, w, h, 22); ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = col; if (dashed) ctx.setLineDash([14, 10]); ctx.stroke(); ctx.restore();
+}
+
+// ---------------------------------------------------------------- Hintergrund, Untertitel, Blende
+function bg(t, sea = false) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, COL.bg1); g.addColorStop(1, COL.bg2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  if (sea) { const s = ctx.createLinearGradient(0, 700, 0, H); s.addColorStop(0, '#1d3a4e'); s.addColorStop(1, '#0f2232');
+    ctx.fillStyle = s; ctx.fillRect(0, 700, W, H - 700);
+    ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 2;
+    for (let i = 0; i < 9; i++) { const yy = 720 + i * 26; ctx.beginPath();
+      for (let x = 0; x <= W; x += 20) ctx.lineTo(x, yy + Math.sin(x * 0.01 + t * 0.8 + i) * 4); ctx.stroke(); } }
+  for (let i = 0; i < 6; i++) {
+    const sp = (i % 2 ? 1 : -1) * (14 + i * 3);
+    const x = ((i * 430 + t * sp) % (W + 900) + W + 900) % (W + 900) - 450, y = 160 + i * 140;
+    const r = ctx.createRadialGradient(x, y, 0, x, y, 480); r.addColorStop(0, 'rgba(220,235,245,.07)'); r.addColorStop(1, 'rgba(220,235,245,0)');
+    ctx.fillStyle = r; ctx.fillRect(x - 480, y - 480, 960, 960);
+  }
+}
+function heading(s, t, t0 = 0.2) {
+  const a = ap(t, t0, 0.7);
+  txt(s, 120, 96, 62, COL.weiss, 'left', true, a);
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = COL.rost; ctx.fillRect(120, 140, 120 * EO((t - t0) / 0.8), 6); ctx.restore();
+}
+function wrap(s, maxw) {
+  const words = s.split(' '), lines = []; let line = '';
+  for (const w of words) { const test = line ? line + ' ' + w : w; if (ctx.measureText(test).width > maxw && line) { lines.push(line); line = w; } else line = test; }
+  lines.push(line); return lines;
+}
+function subtitles(t) {
+  let cue = null;
+  for (let i = 0; i < C.length; i++) { const nxt = i + 1 < C.length ? C[i + 1].start : C[i].ende + 0.6; if (t >= C[i].start - 0.05 && t < Math.min(nxt, C[i].ende + 0.6)) cue = C[i]; }
+  if (!cue) return;
+  font(40, false); const lines = wrap(cue.text, 1560); const lh = 54, bh = lines.length * lh + 30;
+  const bw = Math.max(...lines.map(l => ctx.measureText(l).width)) + 70, y0 = 1040 - bh;
+  ctx.save(); rr(W / 2 - bw / 2, y0, bw, bh, 16); ctx.fillStyle = 'rgba(8,16,24,.78)'; ctx.fill();
+  lines.forEach((l, i) => txt(l, W / 2, y0 + 15 + lh / 2 + i * lh, 40, '#ffffff', 'center', false));
+  ctx.restore();
+}
+function blende(t, dur) {
+  const a = Math.max(1 - ap(t, 0, 0.45), ap(t, dur - 0.45, 0.45));
+  if (a > 0) { ctx.fillStyle = `rgba(0,0,0,${a})`; ctx.fillRect(0, 0, W, H); }
+}
+
+// ---------------------------------------------------------------- Gezeitenpfad (Zeitstrahl)
+const PF = [
+  {x: 190, y: 560, l: 'Start'}, {x: 520, y: 480, l: 'Etappe 1'}, {x: 850, y: 560, l: 'Etappe 2'},
+  {x: 1180, y: 480, l: 'Etappe 3'}, {x: 1510, y: 560, l: 'Klassenarbeit'}, {x: 1780, y: 470, l: 'Wahlzeit'}];
+function pfad(t, o) {
+  // o: {prog: 0..5 Abschnitte gezeichnet, stones: Anzahl sichtbar, flags: [k1,k2,k3], cal, wahl, hi}
+  const prog = o.prog ?? 5;
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = 'rgba(230,211,168,.28)'; ctx.lineWidth = 70; ctx.beginPath(); ctx.moveTo(PF[0].x - 80, PF[0].y + 30);
+  for (let i = 0; i < 5; i++) { const k = clamp(prog - i); if (k <= 0) break; const a = PF[i], b = PF[i + 1];
+    const mx = (a.x + b.x) / 2; ctx.bezierCurveTo(mx, a.y, mx, b.y, lerp(a.x, b.x, k), k < 1 ? lerp(a.y, b.y, E(k)) : b.y); }
+  ctx.stroke(); ctx.restore();
+  const n = o.stones ?? 6;
+  for (let i = 0; i < Math.min(n, 6); i++) {
+    const s = PF[i], a = o.sa ? o.sa[i] ?? 1 : 1; if (a <= 0) continue;
+    const hi = o.hi === i ? 0.5 + 0.5 * Math.sin(t * 5) : 0;
+    ctx.save(); ctx.globalAlpha = a;
+    if (hi > 0 || (o.glow && o.glow[i])) { ctx.shadowColor = COL.kreide; ctx.shadowBlur = 40 * Math.max(hi, o.glow ? o.glow[i] || 0 : 0); }
+    ctx.beginPath(); ctx.ellipse(s.x, s.y, 78, 40, 0, 0, 7); ctx.fillStyle = i === 0 ? '#7d8f9c' : i === 4 ? '#c9b38a' : i === 5 ? COL.sand : '#9fb0bd'; ctx.fill();
+    ctx.restore();
+    txt(s.l, s.x, s.y + 80, 34, COL.weiss, 'center', true, a);
+    if (i >= 1 && i <= 3) txt(String(i), s.x, s.y, 40, COL.dunkel, 'center', true, a);
+  }
+  if (o.flags) o.flags.forEach((k, j) => { if (k > 0) { const s = PF[j + 1]; flag(s.x + 40, s.y - 18, 150, clamp(k * 3), COL.rost, EO(k), 'GN'); } });
+  if (o.cal > 0) { calendar(PF[4].x, PF[4].y - 150, 170, 140, o.cal, ap(o.cal, 0.5, 0.5)); }
+  if (o.wahl > 0) { ctx.save(); ctx.shadowColor = COL.sand; ctx.shadowBlur = 40 * o.wahl; star(PF[5].x, PF[5].y - 120, 60, COL.sand, o.wahl); ctx.restore(); }
+}
+
+// ---------------------------------------------------------------- Szenen
+const SZ = {};
+
+SZ.einstieg = (t, D) => {
+  bg(t, true);
+  const bgA = ap(t, cs(1) - 0.3, 1.2) * 0.38;
+  if (IMG.ort && bgA > 0) { ctx.save(); ctx.globalAlpha = bgA; const s = W / IMG.ort.width; ctx.drawImage(IMG.ort, 0, H / 2 - IMG.ort.height * s / 2, W, IMG.ort.height * s);
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(18,37,58,.2)'); g.addColorStop(1, 'rgba(18,37,58,.9)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  // Leuchtturm
+  const lx = 1640, ly = 700;
+  ctx.fillStyle = '#0b1722'; ctx.beginPath(); ctx.moveTo(lx - 46, ly); ctx.lineTo(lx - 28, ly - 300); ctx.lineTo(lx + 28, ly - 300); ctx.lineTo(lx + 46, ly); ctx.fill();
+  ctx.fillRect(lx - 40, ly - 340, 80, 40);
+  const ang = Math.sin(t * 0.9) * 0.9 + Math.PI;
+  ctx.save(); const bg_ = ctx.createRadialGradient(lx, ly - 322, 0, lx, ly - 322, 900); bg_.addColorStop(0, 'rgba(255,240,190,.55)'); bg_.addColorStop(1, 'rgba(255,240,190,0)');
+  ctx.fillStyle = bg_; ctx.beginPath(); ctx.moveTo(lx, ly - 322); ctx.arc(lx, ly - 322, 900, ang - 0.12, ang + 0.12); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.arc(lx, ly - 322, 14, 0, 7); ctx.fillStyle = '#fff3c8'; ctx.fill(); ctx.restore();
+  // Titel
+  const a0 = ap(t, cs(0) - 0.2, 0.9);
+  glowtxt('Spannend erzählen', W / 2 - 120, 330 - 20 * (1 - a0), 118, a0);
+  txt('Deutsch 5 · Reihe 4', W / 2 - 120, 440, 46, COL.grau, 'center', false, a0);
+  txt('Haus Blaugrund · Hohe Schule für Bannzauber und Geisterkunde', W / 2 - 120, 520, 40, COL.sand, 'center', false, ap(t, cs(1), 0.8));
+  // zwei Richtungen
+  const a2 = ap(t, cs(2), 0.7), a3 = ap(t, cs(2) + 0.9, 0.7);
+  if (a2 > 0) { const x = 560, y = 700;
+    ctx.save(); ctx.globalAlpha = a2; ctx.shadowColor = COL.kreide; ctx.shadowBlur = 30; ctx.strokeStyle = COL.kreide; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(x, y - 10, 46, 0, 7); ctx.stroke(); ctx.beginPath();
+    for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 4 * Math.PI / 5; ctx.lineTo(x + 40 * Math.cos(a), y - 10 + 40 * Math.sin(a)); } ctx.closePath(); ctx.stroke(); ctx.restore();
+    txt('Bannzauber', x, y + 80, 44, COL.weiss, 'center', true, a2); }
+  if (a3 > 0) { const x = 1040, y = 700;
+    ctx.save(); ctx.globalAlpha = a3 * 0.9; ctx.fillStyle = '#e8f0f6'; ctx.shadowColor = '#fff'; ctx.shadowBlur = 30; ctx.beginPath();
+    ctx.arc(x, y - 30, 38, Math.PI, 0); ctx.lineTo(x + 38, y + 30);
+    for (let i = 0; i < 4; i++) { const xx = x + 38 - (i + 1) * 19; ctx.quadraticCurveTo(xx + 9.5, y + 30 + (i % 2 ? -12 : 12) + Math.sin(t * 4 + i) * 4, xx, y + 30); }
+    ctx.closePath(); ctx.fill(); ctx.fillStyle = COL.bg1; ctx.beginPath(); ctx.arc(x - 13, y - 30, 6, 0, 7); ctx.arc(x + 13, y - 30, 6, 0, 7); ctx.fill(); ctx.restore();
+    txt('Geisterkunde', x, y + 80, 44, COL.weiss, 'center', true, a3); }
+  txt('oder', 800, 690, 36, COL.grau, 'center', false, a3);
+};
+
+SZ.ziel = (t, D) => {
+  bg(t); heading('Dein Ziel', t);
+  const merge = ap(t, cs(2), 1.0);
+  const pos = [[430, 470], [960, 470], [1490, 470]];
+  const daten = [[IMG.ort, 'A · Ort', 'Gezeitenpfad'], [IMG.ida, 'B · Figur', 'Ida'], [null, 'C · Ereignis', 'Etwas geht schief.']];
+  for (let i = 0; i < 3; i++) {
+    const a = EO((t - (cs(0) + 0.4 + i * 0.45)) / 0.7); if (a <= 0) continue;
+    const hl = clamp(1 - Math.abs(t - at(1, 0.15 + i * 0.3)) / 0.8);
+    const tx = lerp(pos[i][0], 420 + i * 95, merge), ty = lerp(pos[i][1] + 200 * (1 - a), 470 + (i - 1) * 30, merge);
+    const s = lerp(1, 0.62, merge);
+    card(tx, ty, 360 * s, 470 * s, a, daten[i][0], daten[i][1], daten[i][2], hl);
+  }
+  if (merge > 0) {
+    arrow(720, 470, 880, 470, merge, COL.kreide, ap(t, cs(2) + 0.3, 0.6));
+    paper(1220, 450, 560, 620, ap(t, cs(2) + 0.4, 0.6), {titel: 'Meine Geschichte', lines: 9, write: ap(t, cs(2) + 0.8, D.dauer - cs(2) - 1.5)});
+    ['planen', 'schreiben', 'überarbeiten'].forEach((w, i) => {
+      const a = ap(t, at(2, 0.18 + i * 0.27), 0.5);
+      badge(1640, 260 + i * 140, w, a, COL.kreide, 38); check(1760, 260 + i * 140, 44, COL.gruen, a, ap(t, at(2, 0.18 + i * 0.27) + 0.3, 0.5));
+    });
+  }
+};
+
+SZ.ablauf = (t, D) => {
+  bg(t); heading('Der Ablauf', t);
+  const prog = 3 * ap(t, cs(0), 1.6) + ap(t, cs(2), 0.8) + ap(t, cs(3), 0.8);
+  const sa = [ap(t, cs(0), .5), ap(t, cs(0) + .5, .5), ap(t, cs(0) + 1, .5), ap(t, cs(0) + 1.5, .5), ap(t, cs(2), .6), ap(t, cs(3), .6)];
+  const flags = [0, 1, 2].map(j => ap(t, at(1, 0.35 + j * 0.18), 0.6));
+  pfad(t, {prog, sa, flags, cal: ap(t, at(2, 0.1), 0.6), wahl: ap(t, cs(3) + 0.3, 0.8)});
+  txt('Gelingensnachweis', 850, 250, 40, COL.rost, 'center', true, ap(t, at(1, 0.3), 0.6));
+  txt('2 Termine zur Wahl', PF[4].x, PF[4].y - 260, 34, COL.kreide, 'center', true, ap(t, at(2, 0.55), 0.6));
+};
+
+SZ.etappe = (t, D) => {
+  bg(t); heading('So läuft jede Etappe', t);
+  const X = [260, 680, 1100, 1520], Y = 420;
+  const a = [ap(t, cs(1), .6), ap(t, cs(2), .6), ap(t, cs(3), .6), ap(t, cs(4), .6)];
+  box(X[0], Y, 370, 380, a[0]); ipad(X[0], Y - 30, 190, 150, a[0]); txt('Merkblatt', X[0], Y + 110, 40, COL.weiss, 'center', true, a[0]); txt('an der Station', X[0], Y + 152, 30, COL.grau, 'center', false, a[0]);
+  box(X[1], Y, 370, 380, a[1], false, COL.kreide);
+  if (a[1] > 0) { ctx.save(); ctx.globalAlpha = a[1]; ctx.strokeStyle = COL.weiss; ctx.lineWidth = 8; ctx.strokeRect(X[1] - 55, Y - 95, 110, 110); ctx.restore();
+    check(X[1], Y - 40, 80, COL.gruen, a[1], ap(t, cs(2) + 1.2, 0.6)); }
+  txt('Pflichtaufgaben', X[1], Y + 110, 40, COL.weiss, 'center', true, a[1]); txt('das machen alle', X[1], Y + 152, 30, COL.grau, 'center', false, a[1]);
+  box(X[2], Y, 370, 380, a[2], true);
+  if (a[2] > 0) { ctx.save(); ctx.globalAlpha = a[2]; ctx.strokeStyle = COL.weiss; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(X[2], Y - 40, 56, 0, 7); ctx.stroke(); ctx.restore(); }
+  txt('Übungen', X[2], Y + 110, 40, COL.weiss, 'center', true, a[2]); txt('zum Weiterüben', X[2], Y + 152, 30, COL.grau, 'center', false, a[2]);
+  box(X[3], Y, 370, 380, a[3], false, COL.rost);
+  paper(X[3] - 30, Y - 40, 130, 170, a[3], {lines: 4, write: ap(t, cs(4) + 0.4, 1.2), titel: 'GN', ts: 28});
+  flag(X[3] + 60, Y + 40, 130, a[3], COL.rost, ap(t, cs(6), 0.8));
+  txt('Gelingensnachweis', X[3], Y + 110, 40, COL.weiss, 'center', true, a[3]); txt('auf Papier', X[3], Y + 152, 30, COL.grau, 'center', false, a[3]);
+  for (let i = 0; i < 3; i++) arrow(X[i] + 190, Y, X[i + 1] - 190, Y, a[i + 1], COL.grau, ap(t, [cs(2), cs(3), cs(4)][i] - 0.1, 0.5));
+  // Schleife: noch nicht
+  const l = ap(t, cs(5), 0.8);
+  if (l > 0) { ctx.save(); ctx.globalAlpha = l; ctx.strokeStyle = COL.rost; ctx.lineWidth = 6; ctx.setLineDash([16, 12]);
+    ctx.beginPath(); ctx.moveTo(X[3], Y + 195); ctx.bezierCurveTo(X[3], Y + 320, X[2], Y + 320, X[2], Y + 240); ctx.stroke(); ctx.restore();
+    arrow(X[2] + 2, Y + 250, X[2], Y + 205, l, COL.rost);
+    txt('noch nicht? → gezielt üben → neues Material', (X[2] + X[3]) / 2, Y + 345, 34, COL.rost, 'center', true, l); }
+  const n = ap(t, cs(6), 0.8);
+  arrow(X[3] + 175, Y - 250, X[3] + 175, Y - 250, 0);
+  if (n > 0) { badge(1530, 170, 'nächste Etappe →', n, COL.gruen, 38); }
+};
+
+SZ.etappen = (t, D) => {
+  bg(t);
+  const ph = t < cs(4) - 0.3 ? 0 : t < cs(8) - 0.3 ? 1 : 2;
+  const phStart = [0, cs(4), cs(8)][ph], phEnd = [cs(4), cs(8), D.dauer + 1][ph];
+  const pa = Math.min(ap(t, phStart - 0.3, 0.5), 1 - ap(t, phEnd - 0.7, 0.4));
+  // Mini-Zeitstrahl oben
+  for (let i = 0; i < 3; i++) { const x = 1460 + i * 170, y = 215, act = i === ph;
+    ctx.save(); if (act) { ctx.shadowColor = COL.kreide; ctx.shadowBlur = 30; }
+    ctx.beginPath(); ctx.ellipse(x, y, 58, 30, 0, 0, 7); ctx.fillStyle = act ? COL.sand : i < ph ? '#9fb0bd' : 'rgba(159,176,189,.35)'; ctx.fill(); ctx.restore();
+    txt(String(i + 1), x, y, 34, COL.dunkel, 'center', true); if (i < ph) flag(x + 30, y - 10, 70, 1, COL.rost, 1); }
+  ctx.save(); ctx.globalAlpha = pa;
+  const titel = ['Etappe 1 · Idee und Plan', 'Etappe 2 · Spannend und anschaulich erzählen', 'Etappe 3 · Schreiben und überarbeiten'][ph];
+  txt(titel, 120, 100, 56, COL.weiss, 'left', true, ap(t, phStart - 0.2, 0.6));
+  ctx.fillStyle = COL.rost; ctx.fillRect(120, 142, 120 * ap(t, phStart, 0.8), 6);
+  const gnX = 1560, gnY = 520;
+  if (ph === 0) {
+    const a1 = ap(t, cs(1), .6);
+    [[IMG.ort, 'Ort'], [IMG.ida, 'Figur'], [null, 'Ereignis']].forEach((d, i) => card(240 + i * 150, 330 + i * 20, 150, 200, a1, d[0], d[1], '', 0));
+    arrow(560, 360, 650, 360, a1, COL.kreide, ap(t, cs(1) + .6, .5));
+    badge(770, 360, 'Idee', ap(t, cs(1) + 1.0, .5), COL.sand, 40);
+    badge(770, 470, 'Einleitung', ap(t, at(1, 0.6), .5), COL.sand, 36);
+    // Spannungsbogen
+    const b = ap(t, at(2, 0.2), 2.2); if (b > 0) {
+      const pts = [[200, 820], [330, 790], [460, 750], [640, 690], [820, 610], [960, 720], [1090, 800]];
+      ctx.save(); ctx.strokeStyle = COL.kreide; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(...pts[0]);
+      const k = b * 6; for (let i = 1; i < 7; i++) { const kk = clamp(k - (i - 1)); if (kk <= 0) break; ctx.lineTo(lerp(pts[i - 1][0], pts[i][0], kk), lerp(pts[i - 1][1], pts[i][1], kk)); } ctx.stroke(); ctx.restore();
+      'JWADDAA'.split('').forEach((c, i) => { const aa = clamp(k - i + 1); if (aa <= 0) return; ctx.save(); ctx.globalAlpha *= aa; ctx.beginPath(); ctx.arc(pts[i][0], pts[i][1], 30, 0, 7); ctx.fillStyle = COL.papier; ctx.fill(); ctx.restore(); txt(c, pts[i][0], pts[i][1], 34, COL.tinte, 'center', true, aa); });
+      txt('Höhepunkt', 820, 550, 30, COL.kreide, 'center', true, clamp(k - 4));
+    }
+    paper(gnX, gnY, 400, 500, ap(t, cs(3), .6), {titel: 'Gelingensnachweis 1', ts: 30, lines: 6, write: ap(t, cs(3) + .5, 2)});
+    txt('neue Karten → Schreibplan', gnX, gnY + 300, 34, COL.sand, 'center', true, ap(t, cs(3) + .3, .6));
+    flag(gnX + 150, gnY - 170, 150, ap(t, at(3, 0.75), .5), COL.rost, ap(t, at(3, 0.75), .7), 'GN');
+  } else if (ph === 1) {
+    ['Geräusche', 'Sinne', 'Zeitlupe'].forEach((w, i) => badge(330 + i * 300, 360, w, ap(t, at(5, 0.15 + i * 0.25), .5), COL.kreide, 40));
+    // Uhr für Zeitlupe
+    const ua = ap(t, at(5, 0.65), .5); if (ua > 0) { ctx.save(); ctx.globalAlpha *= ua; ctx.strokeStyle = COL.weiss; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(1150, 360, 42, 0, 7); ctx.stroke();
+      const an = t * 0.4; ctx.beginPath(); ctx.moveTo(1150, 360); ctx.lineTo(1150 + 32 * Math.cos(an), 360 + 32 * Math.sin(an)); ctx.stroke(); ctx.restore(); }
+    badge(420, 640, 'treffende Wörter', ap(t, at(6, 0.2), .5), COL.sand, 40);
+    const ra = ap(t, at(6, 0.6), .5); if (ra > 0) { ctx.save(); ctx.globalAlpha *= ra; rr(760, 560, 330, 160, 40); ctx.fillStyle = COL.papier; ctx.fill();
+      ctx.beginPath(); ctx.moveTo(820, 715); ctx.lineTo(800, 770); ctx.lineTo(870, 718); ctx.fill(); ctx.restore();
+      txt('„Wer ist da?“', 925, 640, 44, COL.tinte, 'center', true, ra); }
+    paper(gnX, gnY, 400, 500, ap(t, cs(7), .6), {titel: 'Gelingensnachweis 2', ts: 30, lines: 6, write: ap(t, cs(7) + .8, 2), ink: COL.rost});
+    txt('blasse Stelle → spannend', gnX, gnY + 300, 34, COL.sand, 'center', true, ap(t, cs(7) + .3, .6));
+    flag(gnX + 150, gnY - 170, 150, ap(t, at(7, 0.8), .5), COL.rost, ap(t, at(7, 0.8), .7), 'GN');
+  } else {
+    paper(420, 520, 380, 470, ap(t, cs(9), .6), {titel: 'Meine Geschichte', ts: 30, lines: 7, write: ap(t, cs(9) + .3, 2)});
+    const ca = ap(t, at(9, 0.4), .5);
+    if (ca > 0) { ctx.save(); ctx.globalAlpha *= ca; rr(700, 320, 300, 360, 14); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fill(); ctx.strokeStyle = COL.grau; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+      txt('Checkliste', 850, 360, 34, COL.weiss, 'center', true, ca);
+      for (let i = 0; i < 4; i++) { txt('●', 740, 430 + i * 62, 30, COL.weiss, 'center', false, ca); ctx.save(); ctx.globalAlpha = ca * 0.6; ctx.fillStyle = COL.grau; ctx.fillRect(770, 425 + i * 62, 150, 8); ctx.restore();
+        check(950, 430 + i * 62, 34, COL.gruen, ca, ap(t, at(9, 0.45 + i * 0.06), .4)); } }
+    const ka = ap(t, at(9, 0.72), .6);
+    [COL.kreide, COL.sand, COL.rost].forEach((c, i) => head(1130 + i * 110, 560 + (i === 1 ? -40 : 0), 42, c, ka));
+    txt('Schreibkonferenz', 1240, 680, 34, COL.weiss, 'center', true, ka);
+    paper(gnX + 60, gnY, 340, 440, ap(t, cs(10), .6), {titel: 'Gelingensnachweis 3', ts: 28, lines: 6, write: 1});
+    txt('überarbeitete Geschichte', gnX + 60, gnY + 275, 34, COL.sand, 'center', true, ap(t, cs(10) + .3, .6));
+    flag(gnX + 200, gnY - 150, 150, ap(t, at(10, 0.6), .5), COL.rost, ap(t, at(10, 0.6), .7), 'GN');
+  }
+  ctx.restore();
+};
+
+SZ.stufen = (t, D) => {
+  bg(t); heading('Stufen und Hilfen', t);
+  const fx = 960, fy = 250;
+  flag(fx - 20, fy + 60, 170, ap(t, cs(0), .6), COL.rost, ap(t, cs(0), .8));
+  txt('dein Ziel', fx + 120, fy - 40, 34, COL.sand, 'left', true, ap(t, cs(0) + .3, .6));
+  const sx = [430, 960, 1490], lab = ['viele Hilfen', 'einige Hilfen', 'wenig Vorgaben'], bot = 760;
+  const allGlow = ap(t, cs(3), .8) * (0.6 + 0.4 * Math.sin(t * 4));
+  for (let i = 0; i < 3; i++) {
+    const k = ap(t, at(1, 0.05 + i * 0.32), 1.4);
+    if (k <= 0) continue;
+    ctx.save(); ctx.strokeStyle = 'rgba(230,211,168,.55)'; ctx.lineWidth = [46, 34, 22][i]; ctx.lineCap = 'round';
+    if (allGlow > 0) { ctx.shadowColor = COL.kreide; ctx.shadowBlur = 30 * allGlow; }
+    ctx.beginPath(); const N = 40; for (let s = 0; s <= N * k; s++) { const u = s / N;
+      const x = lerp(sx[i], fx, E(u)) + (i === 1 ? 0 : Math.sin(u * Math.PI) * (i === 0 ? -90 : 90)), y = lerp(bot, fy + 100, u); s ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.stroke(); ctx.restore();
+    stars(i + 1, sx[i], bot + 50, 24, COL.sand, ap(t, at(1, 0.05 + i * 0.32), .5));
+    txt(lab[i], sx[i], bot + 108, 38, COL.weiss, 'center', true, ap(t, at(1, 0.1 + i * 0.32), .5));
+  }
+  const ba = Math.min(ap(t, cs(2), .6), 1 - ap(t, cs(4) - 0.4, 0.5));
+  if (ba > 0) { ctx.save(); ctx.globalAlpha = ba; rr(360, 440, 1200, 150, 24); ctx.fillStyle = 'rgba(8,16,24,.82)'; ctx.fill(); ctx.strokeStyle = COL.kreide; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+    txt('Sterne zeigen, wie viel Hilfe du nimmst –', 960, 492, 44, COL.weiss, 'center', true, ba);
+    txt('nicht, wie gut du bist.', 960, 548, 44, COL.kreide, 'center', true, ba); }
+  // Werkzeuge
+  const w = [ap(t, at(4, 0.15), .5), ap(t, at(4, 0.45), .5), ap(t, at(4, 0.75), .5)];
+  if (w[0] > 0) { paper(1650, 300, 150, 200, w[0], {titel: 'Heft', ts: 28, lines: 4}); }
+  if (w[1] > 0) { ipad(1650, 540, 200, 150, w[1]); txt('Stufenkarten', 1650, 640, 30, COL.weiss, 'center', true, w[1]); }
+  if (w[2] > 0) { head(1610, 770, 34, COL.kreide, w[2]); head(1690, 770, 34, COL.sand, w[2]); txt('Lernbuddy', 1650, 850, 30, COL.weiss, 'center', true, w[2]); }
+};
+
+SZ.arbeit = (t, D) => {
+  bg(t); heading('Die Klassenarbeit', t);
+  calendar(330, 330, 330, 260, ap(t, cs(0), .6), ap(t, at(0, 0.45), .6));
+  txt('mindestens 2 Wahltermine', 330, 505, 34, COL.kreide, 'center', true, ap(t, at(0, 0.55), .5));
+  for (let i = 0; i < 3; i++) { const a = ap(t, at(1, 0.1 + i * 0.2), .5); flag(200 + i * 120, 690, 110, a, COL.rost, 1, 'GN'); check(250 + i * 120, 720, 40, COL.gruen, a, ap(t, at(1, 0.2 + i * 0.2), .4)); }
+  arrow(200, 780, 330, 780, 0);
+  badge(330, 810, 'dann anmelden', ap(t, at(1, 0.75), .5), COL.gruen, 34);
+  // Material
+  const ma = ap(t, cs(2), .6);
+  ['A · Ort', 'B · Figur', 'C · Ereignis'].forEach((l, i) => { const a = ap(t, at(2, 0.3 + i * 0.2), .5); if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a; rr(800 + i * 330, 200, 290, 120, 16); ctx.fillStyle = COL.papier; ctx.fill(); ctx.restore();
+    txt(l, 945 + i * 330, 245, 36, COL.tinte, 'center', true, a); txt('neu', 945 + i * 330, 290, 28, COL.rost, 'center', true, a); });
+  txt('Materialpaket', 1295, 170, 32, COL.grau, 'center', true, ma);
+  // Anforderungen
+  const items = ['Karten genau ansehen', 'kurzer Schreibplan', 'zusammenhängende, spannende Geschichte', 'Informationen der Karten sichtbar nutzen',
+                 'erkennbarer Höhepunkt', 'passende wörtliche Rede', 'am Ende prüfen und verbessern'];
+  items.forEach((s, i) => { const a = ap(t, cs(4 + i), .5); if (a <= 0) return; const y = 400 + i * 66;
+    ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(840, y, 25, 0, 7); ctx.fillStyle = COL.kreide; ctx.fill(); ctx.restore();
+    txt(String(i + 1), 840, y, 30, COL.dunkel, 'center', true, a); txt(s, 890, y, 38, COL.weiss, 'left', true, a);
+    check(1790, y, 40, COL.gruen, a, ap(t, cs(4 + i) + 0.6, 0.4)); });
+  const ha = ap(t, cs(11), .6);
+  if (ha > 0) { badge(1295, 862, 'Blaugrund-Heft erlaubt', ha, COL.sand, 32); }
+  txt('Darauf kommt es an:', 840, 345, 34, COL.sand, 'left', true, ap(t, at(3, 0.5), .5));
+};
+
+SZ.schluss = (t, D) => {
+  bg(t);
+  pfad(t, {prog: 5, flags: [1, 1, 1], cal: 1, wahl: 0.5 + 0.5 * ap(t, cs(2), .8), hi: t > cs(1) && t < cs(2) + 0.5 ? 1 : -1});
+  glowtxt('Du kennst jetzt den Weg.', W / 2, 140, 70, ap(t, cs(0), .8));
+  badge(PF[1].x, PF[1].y - 230, 'Start: Etappe 1', ap(t, cs(1), .6), COL.kreide, 36);
+  txt('Spannend erzählen · Haus Blaugrund', W / 2, 860, 36, COL.grau, 'center', false, ap(t, D.dauer - 2.6, .8));
+};
+
+// ---------------------------------------------------------------- Einstieg von außen
+function render(name, t) {
+  const D = TL[name]; C = D.cues;
+  ctx.save(); SZ[name](t, D); ctx.restore();
+  subtitles(t); blende(t, D.dauer);
+}
+function frames(name, t0, n, fps) {
+  const out = [];
+  for (let i = 0; i < n; i++) { render(name, t0 + i / fps); out.push(cv.toDataURL('image/jpeg', 0.92)); }
+  return out;
+}
+</script></body></html>
