@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT))
 import satz  # noqa: E402
 
-MODULE = ["p0_start", "heft", "p1_idee", "p2_planen", "p3_spannung", "p4_anschaulich", "p5_ueberarbeiten", "p6_wahl", "stufenkarten"]
+MODULE = ["p0_start", "heft", "p1_idee", "p2_planen", "p3_spannung", "p4_anschaulich", "p5_ueberarbeiten", "p6_wahl", "stufenkarten", "nachweise"]
 PAKETE = {
     0: "Start · Vom Märchen nach Haus Blaugrund",
     1: "Etappe 1 · Von den Karten zur Idee (K1)",
@@ -38,6 +38,7 @@ PAKETE = {
     5: "Etappe 3 · Schreiben und überarbeiten (K5)",
     6: "Wahlzeit",
 }
+ZIELE = ["2-14", "2-15", "4-6", "4-7", "5-1", "5-14"]  # offen ab Stunde 1, oben auf der Arbeitsstation
 MIN_PT = {"K": 12.0, "B": 12.0, "L": 9.8, "D": 10.5}  # A4-Druck; Grundschrift K/B 14 pt, D/L 12,5 pt
 
 
@@ -188,8 +189,12 @@ def kopierliste(alle: list[dict], aus: Path, klasse: int, d):
 def stationen(alle: list[dict]):
     """Startseite für die Arbeitsstationen: alle digitalen Materialien nach Paket."""
     teile = []
+    ziel = [m for m in alle if m["id"] in ZIELE]
+    links = "".join(f'<a href="../ausgabe/paket-{m["paket"]}/digital/{m["_pdf"].name}"><b>{m["id"]}</b> {m["titel"]}</a>' for m in ziel)
+    teile.append(f'<section><h2>Darauf arbeitest du hin <small>· von Anfang an zum Anschauen</small></h2><div class=grid>{links}</div></section>')
     for p, titel in PAKETE.items():
-        ms = [m for m in alle if m["paket"] == p and (m["art"] == "D" or m.get("digital"))]
+        ms = [m for m in alle if m["paket"] == p and (m["art"] == "D" or m.get("digital"))
+              and (m["id"] not in ZIELE or m["id"] == "5-1")]
         if not ms:
             continue
         links = "".join(f'<a href="../ausgabe/paket-{p}/digital/{m["_pdf"].name}"><b>{m["id"]}</b> {m["titel"]}</a>' for m in ms)

@@ -75,6 +75,9 @@ h3{font-size:1.25rem;line-height:1.3;color:var(--tief)}
 .ablage.n1 .mat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
 .ablage.n1.vor{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ablage.n1.vor .mat{display:flex;gap:12px}
+.ablage.zeigen{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ablage.zeigen .mat.klein+.mat.klein{margin-top:0}
+.ablage.zeigen .mat img{height:90px}
 .ablage .sechs{align-self:start}
 
 /* Abzweigungen */
@@ -110,6 +113,7 @@ summary::-webkit-details-marker{display:none}
 
 .gn .marke{border:0;background:var(--rost);width:44px;height:44px;left:calc(var(--spur) * -1 + 2px)}
 .gn .marke svg{width:26px;margin:9px 0 0 11px;fill:#fff;stroke:#fff;stroke-width:2}
+.gn .ablage{margin-top:16px}
 .gn .haupt{border:2px solid var(--rost);border-radius:6px;padding:16px 20px 18px}
 .hinweis{color:var(--leise);font-size:.95rem;margin-top:8px!important}
 .ablage.zwei{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
@@ -139,7 +143,7 @@ footer p{max-width:1272px;margin:auto}
  .ablage{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:18px 14px}
  .ablage .mat img{height:150px}
  .ablage.zwei{grid-template-columns:1fr}
- .ablage.n1.vor{grid-template-columns:1fr}
+ .ablage.n1.vor,.ablage.zeigen{grid-template-columns:1fr}
  .ablage.n1 .mat,.ablage.n1.vor .mat,.ablage.n3 .mat:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
  .termin+.termin{border-left:0;border-top:2px solid var(--linie);padding:16px 0 0}
  .art{white-space:normal}

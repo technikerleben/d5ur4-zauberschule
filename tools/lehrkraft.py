@@ -108,23 +108,23 @@ def baue(alle: list[dict], slug) -> None:
         zeit = f'<span class="zeit">{e(s["zeit"])}</span>' if s.get("zeit") else ""
         text = f'<p>{e(s["text"])}</p>' if s.get("text") else ""
         kopf = f'<header><h3>{e(s["titel"])}</h3>{zeit}</header>{text}'
-        if art == "gn":
-            if not s.get("vorhanden"):
-                kopf += '<p class="hinweis">Das Material ist noch in Arbeit. Es erscheint nicht auf dieser Seite, weil auch Kinder sie öffnen können.</p>'
-            return f'<article class="schritt gn"><div class="marke" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 22V3m0 1h12l-3.5 4.5L18 13H6"/></svg></div><div class="haupt">{kopf}</div></article>'
         if art == "termine":
             felder = "".join(f'<div class="termin"><h3>{e(a)}</h3><span class="zeit">{e(b)}</span><p>{e(c)}</p></div>' for a, b, c in s["termine"])
             return (f'<article class="schritt termine"><div class="marke" aria-hidden="true"></div><div class="haupt"><div class="ablage zwei">{felder}</div>'
-                    f'<p class="hinweis">Aufgabenblätter und Bewertungsbogen sind noch in Arbeit und erscheinen nicht auf dieser Seite, weil auch Kinder sie öffnen können.</p>{weiter(s.get("weiter"))}</div></article>')
+                    f'<p class="hinweis">Nur die Klassenarbeit selbst steht nicht auf dieser Seite, weil auch Kinder sie öffnen können.</p>{weiter(s.get("weiter"))}</div></article>')
         if art == "wahl":
             felder = "".join(f'<div class="angebot"><h3>{e(t)}</h3><div class="ablage">{"".join(material(i) for i in ids)}</div></div>' for t, ids in s["wahl"])
             return f'<article class="schritt wahl"><div class="marke" aria-hidden="true"></div><div class="haupt"><div class="angebote">{felder}</div></div></article>'
         vorlesen = anfaenge(s["vorlesen"]) if s.get("vorlesen") else ""
-        ablage = (f'<div class="ablage n{len(s["zusammen"])}{" vor" if vorlesen else ""}">'
-                  f'{"".join(eintrag(i) for i in s["zusammen"])}{vorlesen}</div>')
+        zusammen = s.get("zusammen", [])
+        ablage = (f'<div class="ablage n{len(zusammen)}{" vor" if vorlesen else ""}">'
+                  f'{"".join(eintrag(i) for i in zusammen)}{vorlesen}</div>') if zusammen else ""
+        if s.get("ansehen"):
+            ablage += (f'<div class="ablage zeigen">{"".join(material(i, True) for i in s["ansehen"])}</div>')
         zweige = "".join(f'<div class="zweig"><h4>{e(t)}</h4>{"".join(eintrag(i, True) for i in ids)}</div>' for t, ids in s.get("zweige", []))
         aside = f'<aside aria-label="Zusatzmaterial">{zweige}</aside>' if zweige else ""
-        return (f'<article class="schritt{" mit-zweig" if zweige else ""}"><div class="marke" aria-hidden="true"></div>'
+        fahne = '<svg viewBox="0 0 24 24"><path d="M6 22V3m0 1h12l-3.5 4.5L18 13H6"/></svg>' if art == "gn" else ""
+        return (f'<article class="schritt{" mit-zweig" if zweige else ""}{" gn" if art == "gn" else ""}"><div class="marke" aria-hidden="true">{fahne}</div>'
                 f'<div class="haupt">{kopf}{ablage}{weiter(s.get("weiter"))}</div>{aside}</article>')
 
     gedruckt: set[str] = set()
@@ -148,7 +148,7 @@ def baue(alle: list[dict], slug) -> None:
                           f'<span class="summe"><span class="menge" data-regel="{reg}">?</span> × {seiten}</span></li>')
         for p in dict.fromkeys(m[i]["paket"] for i in ids if m[i]["art"] == "K"):
             ks = [i for i in ids if m[i]["art"] == "K" and m[i]["paket"] == p]
-            zeile(f"k{p}", f"../ausgabe/paket-{p}/druck/K_kopie-fuer-alle.pdf", " und ".join(name(i) for i in ks), "K", "klasse", sum(blatt(i) for i in ks))
+            zeile(f"k{p}", f"../ausgabe/paket-{p}/druck/K_kopie-fuer-alle.pdf", ", ".join(name(i) for i in ks), "K", "klasse", sum(blatt(i) for i in ks))
         for art in "LB":
             for i in ids:
                 if m[i]["art"] == art:

@@ -28,7 +28,7 @@ Jedes Material hat eine Kennung:
 | **L** | Leihsatz | Einmal drucken und wiederverwenden: Blaugrund-Heft (Klassensatz, auch für die LEK), Kartensätze, Würfeltabellen |
 | **D** | nur digital | Merkblätter, Mustertexte, Verbliste, Aufgabenkarten, Lösungen · an der Arbeitsstation |
 
-Pro Kind sind das **9 Seiten** (statt rund 30 im Gruselmaterial).
+Pro Kind sind das **13 Seiten** mit GN1 und GN2 (statt rund 30 im Gruselmaterial).
 
 ## Bauen
 
@@ -63,7 +63,8 @@ karten/index.html                Schreibkarten digital: 10 Orte, 10 Figuren, 10 
 
 Der Lernweg bündelt die Pakete: **Etappe 1** (Paket 1 + 2) · **Etappe 2** (Paket 3 + 4) · **Etappe 3** (Paket 5).
 Jede Etappe endet mit einem Gelingensnachweis (GN1–GN3), danach Klassenarbeit an zwei Terminen (Termin 1 nach drei GN, Termin 2 alle anderen) und Wahlzeit.
-GN, Probearbeit und Klassenarbeit liegen **nicht** in diesem öffentlichen Repo.
+GN1, GN2 und die Probearbeit sind **ab Stunde 1 öffentlich** (Transparenz): oben auf der Arbeitsstation und auf der Lehrkräfte-Seite, Quelle `inhalt/nachweise.py`.
+Nur die **Klassenarbeit** und ihre Karten liegen nicht in diesem Repo.
 
 Zeichen: **□** Pflicht und **○** freiwillig stehen im Lernweg. Aufgaben auf den Blättern tragen nur Nummern.
 

@@ -1,7 +1,7 @@
 """Paket 5 · Schreiben und überarbeiten (K5)."""
 
 CHECKLISTE = {
-    "id": "5-1", "titel": "Checkliste", "paket": 5, "art": "K", "groesse": 13.5,
+    "id": "5-1", "titel": "Checkliste", "paket": 5, "art": "K", "digital": True, "groesse": 13.5,
     "hinweis": "eine pro Kind; für die zweite Geschichte im Bedarfsstapel (5-2)",
     "seiten": [[
         {"t": "kopf", "titel": "Checkliste: Meine Geschichte", "unter": "Prüfe zuerst selbst, dann prüft ein Kind aus deiner Schreibkonferenz. **●** = Das muss in jeder Geschichte stimmen. Alles andere macht sie besser."},

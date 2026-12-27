@@ -19,6 +19,7 @@ LERNWEG = {
         {"t": "h", "text": "Start"},
         dict(P, t="auf", stufen=False, text="Lies „Willkommen in Haus Blaugrund“ an der Station."),
         dict(P, t="auf", stufen=False, text="Schreibe deinen Überarbeitungstipp aus der Märchenarbeit als Startziel in deinen Lernbuddy."),
+        dict(P, t="auf", stufen=False, text="Sieh dir an, worauf du hinarbeitest: Gelingensnachweise und Probearbeit liegen von Anfang an offen an der Station."),
         {"t": "auf", "text": "Vom Märchen zur Blaugrund-Geschichte: drei Unterschiede ins Heft"},
         {"t": "h", "text": "Etappe 1 · Idee und Plan"},
         dict(P, t="auf", text="**Ü1** Die Einleitung", heft="2"),
@@ -43,6 +44,7 @@ LERNWEG = {
         gn("**Gelingensnachweis 3:** deine überarbeitete Geschichte"),
         {"t": "kasten", "stil": "strich", "text": "**★★★ mit eigener Welt?** Schreibe vor der Arbeit einmal eine Geschichte mit fremden Karten. Solche Karten bekommst du auch in der Arbeit."},
         {"t": "h", "text": "Klassenarbeit"},
+        {"t": "auf", "text": "Probearbeit: gleiche Aufgabe wie in der Arbeit, andere Karten"},
         dict(P, t="auf", stufen=False, text="Schreibe die Arbeit an einem der zwei Termine. Das Blaugrund-Heft darfst du benutzen.\n**Termin 1:** wenn du alle drei Gelingensnachweise geschafft hast\n**Termin 2:** alle anderen"),
         {"t": "h", "text": "Wahlzeit · Suche dir etwas aus"},
         {"t": "check", "items": [

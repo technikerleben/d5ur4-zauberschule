@@ -29,6 +29,7 @@ Stand: 21.12.2026
 ## Überarbeitung 27.12.2026: nach dem kritischen Review
 
 - Lernweg in drei Etappen mit GN1–GN3 und zwei Terminen für die Klassenarbeit; Ü4 Zeitlupe ist Pflicht (Stufenkarte in 3-5)
+- Entscheidung C: GN1, GN2 (je A/B) und Probearbeit sind ab Stunde 1 öffentlich, nur die Klassenarbeit nicht; geschafft ab 4 von 5 Punkten
 - nummerierte Aufgaben ohne ○, damit ○ nur noch „freiwillig“ (Lernweg) oder Ankreuzfeld heißt
 - Heft Runde 1 enthält jetzt alle sieben ●-Punkte der Checkliste, auch Karten, Einleitung und Schluss
 - Schreibplan (2-5) nur noch eine Seite; die Seiten zum Ausschreiben sind der Schreibrahmen (5-13, Bedarfsstapel, Etappe 3)
@@ -69,7 +70,6 @@ Spannend und unheimlich, nie brutal: kein Blut, keine Gewalt. Gestrichen wurden 
 
 ## Noch nicht gebaut
 
-- Gelingensnachweise bzw. kurze Checks nach Paket 2, 3, 4 und Probearbeit
 - Ü5 in Stufen, Merkblätter sprachlich vereinfachen (Sperrregel: eigene Impulse, nicht aus den Karten 1-2)
 - Inputs (HTML-Präsentationen) zu den Paketen
 - Lern-App / digitaler Kartenwürfel
