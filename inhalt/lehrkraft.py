@@ -16,7 +16,7 @@ ABSCHNITTE = [
         {"titel": "Die Reihe vorstellen",
          "text": "Jedes Kind bekommt den Lernweg. Das Heft liegt ab jetzt bei jeder Übung daneben. Der Überarbeitungstipp aus der Märchenarbeit kommt als Startziel in den Lernbuddy.",
          "zusammen": ["0-1", "0-4"],
-         "zweige": [("Erklärvideo, noch nicht zeigen: Es nennt die alte Regel zur Anmeldung.", ["video"])]},
+         "zweige": [("Erklärvideo zum gemeinsamen Einstieg", ["video"])]},
         {"titel": "In Haus Blaugrund ankommen",
          "text": "Die Kinder lesen den Text an der Station. Danach setzt ihr gemeinsam einen Anfang mündlich fort, etwa 10 Minuten. So knüpft ihr an das Weiterschreiben beim Märchen an.",
          "zusammen": ["0-2"], "vorlesen": "anfaenge-planen",

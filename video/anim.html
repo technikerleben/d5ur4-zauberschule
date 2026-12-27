@@ -289,7 +289,7 @@ SZ.ablauf = (t, D) => {
   const flags = [0, 1, 2].map(j => ap(t, at(1, 0.35 + j * 0.18), 0.6));
   pfad(t, {prog, sa, flags, cal: ap(t, at(2, 0.1), 0.6), wahl: ap(t, cs(3) + 0.3, 0.8)});
   txt('Gelingensnachweis', 850, 250, 40, COL.rost, 'center', true, ap(t, at(1, 0.3), 0.6));
-  txt('2 Termine zur Wahl', PF[4].x, PF[4].y - 260, 34, COL.kreide, 'center', true, ap(t, at(2, 0.55), 0.6));
+  txt('2 Termine', PF[4].x, PF[4].y - 260, 34, COL.kreide, 'center', true, ap(t, at(2, 0.55), 0.6));
 };
 
 SZ.etappe = (t, D) => {
@@ -412,27 +412,27 @@ SZ.stufen = (t, D) => {
 
 SZ.arbeit = (t, D) => {
   bg(t); heading('Die Klassenarbeit', t);
-  calendar(330, 330, 330, 260, ap(t, cs(0), .6), ap(t, at(0, 0.45), .6));
-  txt('mindestens 2 Wahltermine', 330, 505, 34, COL.kreide, 'center', true, ap(t, at(0, 0.55), .5));
-  for (let i = 0; i < 3; i++) { const a = ap(t, at(1, 0.1 + i * 0.2), .5); flag(200 + i * 120, 690, 110, a, COL.rost, 1, 'GN'); check(250 + i * 120, 720, 40, COL.gruen, a, ap(t, at(1, 0.2 + i * 0.2), .4)); }
-  arrow(200, 780, 330, 780, 0);
-  badge(330, 810, 'dann anmelden', ap(t, at(1, 0.75), .5), COL.gruen, 34);
+  calendar(330, 300, 300, 225, ap(t, cs(0), .6), ap(t, at(0, 0.45), .6));
+  txt('2 Termine', 330, 455, 34, COL.kreide, 'center', true, ap(t, at(0, 0.55), .5));
+  badge(330, 530, 'Termin 1', ap(t, cs(1), .5), COL.gruen, 34);
+  for (let i = 0; i < 3; i++) { const a = ap(t, at(1, 0.5 + i * 0.13), .5); flag(200 + i * 120, 700, 110, a, COL.rost, 1, 'GN'); check(250 + i * 120, 730, 40, COL.gruen, a, ap(t, at(1, 0.57 + i * 0.13), .4)); }
+  badge(330, 815, 'Termin 2: alle anderen', ap(t, cs(2), .5), COL.sand, 34);
   // Material
-  const ma = ap(t, cs(2), .6);
-  ['A · Ort', 'B · Figur', 'C · Ereignis'].forEach((l, i) => { const a = ap(t, at(2, 0.3 + i * 0.2), .5); if (a <= 0) return;
+  const ma = ap(t, cs(3), .6);
+  ['A · Ort', 'B · Figur', 'C · Ereignis'].forEach((l, i) => { const a = ap(t, at(3, 0.3 + i * 0.2), .5); if (a <= 0) return;
     ctx.save(); ctx.globalAlpha = a; rr(800 + i * 330, 200, 290, 120, 16); ctx.fillStyle = COL.papier; ctx.fill(); ctx.restore();
     txt(l, 945 + i * 330, 245, 36, COL.tinte, 'center', true, a); txt('neu', 945 + i * 330, 290, 28, COL.rost, 'center', true, a); });
   txt('Materialpaket', 1295, 170, 32, COL.grau, 'center', true, ma);
   // Anforderungen
   const items = ['Karten genau ansehen', 'kurzer Schreibplan', 'zusammenhängende, spannende Geschichte', 'Informationen der Karten sichtbar nutzen',
                  'erkennbarer Höhepunkt', 'passende wörtliche Rede', 'am Ende prüfen und verbessern'];
-  items.forEach((s, i) => { const a = ap(t, cs(4 + i), .5); if (a <= 0) return; const y = 400 + i * 66;
+  items.forEach((s, i) => { const a = ap(t, cs(5 + i), .5); if (a <= 0) return; const y = 400 + i * 66;
     ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(840, y, 25, 0, 7); ctx.fillStyle = COL.kreide; ctx.fill(); ctx.restore();
     txt(String(i + 1), 840, y, 30, COL.dunkel, 'center', true, a); txt(s, 890, y, 38, COL.weiss, 'left', true, a);
-    check(1790, y, 40, COL.gruen, a, ap(t, cs(4 + i) + 0.6, 0.4)); });
-  const ha = ap(t, cs(11), .6);
+    check(1790, y, 40, COL.gruen, a, ap(t, cs(5 + i) + 0.6, 0.4)); });
+  const ha = ap(t, cs(12), .6);
   if (ha > 0) { badge(1295, 862, 'Blaugrund-Heft erlaubt', ha, COL.sand, 32); }
-  txt('Darauf kommt es an:', 840, 345, 34, COL.sand, 'left', true, ap(t, at(3, 0.5), .5));
+  txt('Darauf kommt es an:', 840, 345, 34, COL.sand, 'left', true, ap(t, at(4, 0.5), .5));
 };
 
 SZ.schluss = (t, D) => {

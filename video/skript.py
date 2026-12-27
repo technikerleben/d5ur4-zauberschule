@@ -15,7 +15,7 @@ SZENEN = [
     ("ablauf", [
         "Der Weg dorthin hat drei Etappen.",
         "Jede Etappe schließt du, wie du es kennst, mit einem Gelingensnachweis ab.",
-        "Danach schreibst du die Klassenarbeit. Dafür gibt es mindestens zwei Termine zur Wahl.",
+        "Danach schreibst du die Klassenarbeit. Dafür gibt es zwei Termine.",
         "Nach der Klassenarbeit beginnt die Wahlzeit.",
     ]),
     ("etappe", [
@@ -49,8 +49,9 @@ SZENEN = [
         "Hilfe findest du im Blaugrund-Heft, auf den Stufenkarten an der Station und bei deinem Lernbuddy.",
     ]),
     ("arbeit", [
-        "Die Klassenarbeit schreibst du wieder an einem Wahltermin. Es gibt mindestens zwei Termine.",
-        "Anmelden kannst du dich, wenn du alle drei Gelingensnachweise geschafft hast.",
+        "Für die Klassenarbeit gibt es zwei Termine.",
+        "Zum ersten Termin kannst du dich anmelden, wenn du alle drei Gelingensnachweise geschafft hast.",
+        "Beim zweiten Termin schreiben alle anderen.",
         "Du bekommst ein Materialpaket mit drei neuen Karten: einem Ort, einer Figur und einem Ereignis.",
         "Daraus schreibst du eine spannende Geschichte. Darauf kommt es an:",
         "Erstens: Sieh dir die Karten genau an.",

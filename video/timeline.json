@@ -40,7 +40,7 @@
   ]
  },
  "ablauf": {
-  "dauer": 17.836,
+  "dauer": 16.42,
   "cues": [
    {
     "start": 0.9,
@@ -54,12 +54,12 @@
    },
    {
     "start": 8.507,
-    "ende": 13.058,
-    "text": "Danach schreibst du die Klassenarbeit. Dafür gibt es mindestens zwei Termine zur Wahl."
+    "ende": 11.642,
+    "text": "Danach schreibst du die Klassenarbeit. Dafür gibt es zwei Termine."
    },
    {
-    "start": 13.808,
-    "ende": 16.536,
+    "start": 12.392,
+    "ende": 15.12,
     "text": "Nach der Klassenarbeit beginnt die Wahlzeit."
    }
   ]
@@ -195,66 +195,71 @@
   ]
  },
  "arbeit": {
-  "dauer": 50.632,
+  "dauer": 53.308,
   "cues": [
    {
     "start": 0.9,
-    "ende": 5.184,
-    "text": "Die Klassenarbeit schreibst du wieder an einem Wahltermin. Es gibt mindestens zwei Termine."
+    "ende": 3.454,
+    "text": "Für die Klassenarbeit gibt es zwei Termine."
    },
    {
-    "start": 5.934,
-    "ende": 9.498,
-    "text": "Anmelden kannst du dich, wenn du alle drei Gelingensnachweise geschafft hast."
+    "start": 4.204,
+    "ende": 8.837,
+    "text": "Zum ersten Termin kannst du dich anmelden, wenn du alle drei Gelingensnachweise geschafft hast."
    },
    {
-    "start": 10.248,
-    "ende": 16.088,
+    "start": 9.587,
+    "ende": 12.176,
+    "text": "Beim zweiten Termin schreiben alle anderen."
+   },
+   {
+    "start": 12.926,
+    "ende": 18.766,
     "text": "Du bekommst ein Materialpaket mit drei neuen Karten: einem Ort, einer Figur und einem Ereignis."
    },
    {
-    "start": 16.838,
-    "ende": 19.949,
+    "start": 19.516,
+    "ende": 22.627,
     "text": "Daraus schreibst du eine spannende Geschichte. Darauf kommt es an:"
    },
    {
-    "start": 20.699,
-    "ende": 23.218,
+    "start": 23.377,
+    "ende": 25.896,
     "text": "Erstens: Sieh dir die Karten genau an."
    },
    {
-    "start": 23.968,
-    "ende": 26.847,
+    "start": 26.646,
+    "ende": 29.525,
     "text": "Zweitens: Schreibe einen kurzen Schreibplan."
    },
    {
-    "start": 27.597,
-    "ende": 31.01,
+    "start": 30.275,
+    "ende": 33.688,
     "text": "Drittens: Schreibe eine zusammenhängende, spannende Geschichte."
    },
    {
-    "start": 31.76,
-    "ende": 35.115,
+    "start": 34.438,
+    "ende": 37.793,
     "text": "Viertens: Nutze die Informationen von den Karten sichtbar."
    },
    {
-    "start": 35.865,
-    "ende": 39.058,
+    "start": 38.543,
+    "ende": 41.736,
     "text": "Fünftens: Baue einen erkennbaren Höhepunkt ein."
    },
    {
-    "start": 39.808,
-    "ende": 42.397,
+    "start": 42.486,
+    "ende": 45.075,
     "text": "Sechstens: Nutze passende wörtliche Rede."
    },
    {
-    "start": 43.147,
-    "ende": 46.723,
+    "start": 45.825,
+    "ende": 49.401,
     "text": "Und siebtens: Prüfe und verbessere deinen Text am Ende."
    },
    {
-    "start": 47.473,
-    "ende": 49.331,
+    "start": 50.151,
+    "ende": 52.009,
     "text": "Das Blaugrund-Heft darfst du benutzen."
    }
   ]

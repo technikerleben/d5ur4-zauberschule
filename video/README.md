@@ -1,6 +1,6 @@
 # Erklärvideo „Spannend erzählen · So läuft die Reihe“
 
-`Spannend-erzaehlen-So-laeuft-die-Reihe.mp4` · 3:44 · 1920 × 1080 · Thorsten-Stimme (Piper) · Untertitel eingebrannt
+`Spannend-erzaehlen-So-laeuft-die-Reihe.mp4` · 3:46 · 1920 × 1080 · Thorsten-Stimme (Piper) · Untertitel eingebrannt
 
 ## Neu bauen (aus diesem Ordner)
 
