@@ -12,6 +12,7 @@ Ausgabe:
   ausgabe/einzeln/<id>_<name>.pdf               jedes Material einzeln
   ausgabe/Kopierliste.pdf / Kopierliste.md      was wie oft gedruckt wird
   stationen/index.html                          Startseite der Arbeitsstationen
+  lehrkraft/index.html                          Materialseite für Lehrkräfte (Reihenfolge: inhalt/lehrkraft.py)
 """
 from __future__ import annotations
 
@@ -102,6 +103,8 @@ def main():
         if not args:
             pakete_bauen(alle, aus, klasse, d)
             stationen(alle)
+            import lehrkraft
+            lehrkraft.baue(alle, slug)
     finally:
         d.close()
     if probleme:

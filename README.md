@@ -53,6 +53,8 @@ ausgabe/
     digital/…                    für die Arbeitsstation
   einzeln/                       jedes Material einzeln
 stationen/index.html             Startseite der Arbeitsstationen (iPad)
+lehrkraft/index.html             Materialseite für Lehrkräfte entlang des Lernwegs (Druckliste nach Klassengröße)
+                                 Reihenfolge und Abzweigungen: inhalt/lehrkraft.py · Gestaltung: tools/vorlagen/lehrkraft.html
 karten/index.html                Schreibkarten digital: 10 Orte, 10 Figuren, 10 Situationen, Trio würfeln
                                  (Daten aus inhalt/karten.json, Bilder in assets/bilder/karten/<id>.jpg)
 ```
