@@ -131,17 +131,24 @@ SCHREIBPLAN = {
             ["**A**", "Problem: Was kommt dazwischen? Wie kündigt es sich an?", ""],
             ["**D**", "Suche: 2 bis 3 Versuche", ""], ["**D**", "Höhepunkt: Was sieht, hört, fühlt die Figur?", ""],
             ["**A**", "Lösung: gelöst oder nicht? Wie?", ""], ["**A**", "Schluss: Gänsehaut-Satz", ""]]},
-        {"t": "p", "text": "**Meine Wörter** · schlage im Heft nach"},
+        {"t": "p", "text": "**Meine Wörter** · Ergänze sie in Etappe 2."},
         {"t": "tab", "breiten": ["25%", "25%", "25%", "25%"], "kopf": ["Sinne {heft:4}", "Redewendungen {heft:5}", "Verben {heft:6}", "Adjektive {heft:8}"], "leer": 1, "leerhoehe": 18},
-    ], [
-        {"t": "kopf", "titel": "Mein Schreibplan · Teil 1: schreibe los", "unter": "Nutze mindestens eine Redewendung oder einen Vergleich mit „wie“."},
+    ]],
+}
+
+# Schreibrahmen: gehört in Etappe 3, weil Zeitlupe, Sinne und wörtliche Rede erst in Etappe 2 geübt werden.
+SCHREIBRAHMEN = {
+    "id": "5-13", "titel": "Schreibrahmen", "paket": 5, "art": "B", "stueck": 10,
+    "hinweis": "Schreibhilfe für ★: ein Feld für jeden Teil des Schreibplans",
+    "seiten": [[
+        {"t": "kopf", "titel": "Mein Schreibrahmen · Teil 1", "unter": "Lege deinen Schreibplan daneben. Nutze mindestens eine Redewendung oder einen Vergleich mit „wie“."},
         {"t": "plan", "teile": [
             planteil("J", "Einleitung · kurz", "Wer? Wann? Wo?", ["2 bis 4 Sätze", "Figur, Ort, Zeit", "Adjektiv zeigt Stimmung {heft:8}"], 6),
             planteil("W", "Wunsch · kurz", "Was will die Figur?", ["1 bis 2 Sätze", "Wunsch durch Handlung oder wörtliche Rede", "Präteritum {heft:7}"], 5),
             planteil("A", "Problem", "Was kommt dazwischen?", ["genau ein Problem", "ankündigen: Geräusch, Kälte, Licht", "Sinnecheck {heft:4}"], 11),
         ]},
     ], [
-        {"t": "kopf", "titel": "Mein Schreibplan · Teil 2: schreibe weiter", "name": False},
+        {"t": "kopf", "titel": "Mein Schreibrahmen · Teil 2", "name": False},
         {"t": "plan", "teile": [
             planteil("D", "Suche", "Wie sucht die Figur eine Lösung?", ["2 bis 3 Versuche, jedes Mal spannender", "wörtliche Rede {heft:11}", "Gruselverben, Zauberverben {heft:6}"], 7),
             planteil("D", "Höhepunkt · lang", "Wo wird es gefährlich?", ["Zeitlupe: kurze Sätze", "Angst am Körper", "mindestens 3 Sinne {heft:4}"], 9),

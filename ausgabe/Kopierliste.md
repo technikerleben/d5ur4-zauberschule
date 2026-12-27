@@ -10,8 +10,8 @@ Klassengröße: 28 · erzeugt mit `python3 tools/build.py --klasse 28`
 | 1 | 1-3 Würfle deine Geschichte | L | 1 | 7 | 7 |
 | 1 | 1-4 Ü1 Die Einleitung | K | 2 | 28 | 56 |
 | 2 | 2-3 Ü2 Bauplan-Bogen | K | 1 | 28 | 28 |
-| 2 | 2-5 Schreibplan | K | 3 | 28 | 84 |
-| 2 | 2-6 Schreibplan (Nachschub) | B | 3 | 10 | 30 |
+| 2 | 2-5 Schreibplan | K | 1 | 28 | 28 |
+| 2 | 2-6 Schreibplan (Nachschub) | B | 1 | 10 | 10 |
 | 2 | 2-7 Anfang 1 Die verschwundene Kreide (planen) | B | 2 | 4 | 8 |
 | 2 | 2-8 Anfang 2 Das Wetterglas (planen) | B | 2 | 4 | 8 |
 | 2 | 2-9 Anfang 3 Die Tür im Schlafturm (planen) | B | 2 | 4 | 8 |
@@ -30,11 +30,12 @@ Klassengröße: 28 · erzeugt mit `python3 tools/build.py --klasse 28`
 | 5 | 5-9 Anfang 4 Das Nebelkind (schreiben) | B | 2 | 4 | 8 |
 | 5 | 5-10 Anfang 5 Die Stimme in der Muschel (schreiben) | B | 2 | 4 | 8 |
 | 5 | 5-11 Anfang 6 Der Kapitän ohne Tee (schreiben) | B | 2 | 4 | 8 |
+| 5 | 5-13 Schreibrahmen | B | 2 | 10 | 20 |
 | 6 | 6-1 Würfle ein Geisterwesen | L | 1 | 7 | 7 |
 | 6 | 6-2 Steckbrief Geisterwesen | B | 1 | 8 | 8 |
 | 6 | 6-3 Weltsteckbrief | B | 1 | 6 | 6 |
 | 6 | 6-4 Labyrinthgeschichte | B | 1 | 8 | 8 |
 
-Seiten gesamt: Kopie für alle 308 · Bedarfsstapel 213 · Leihsatz 245
+Seiten gesamt: Kopie für alle 252 · Bedarfsstapel 213 · Leihsatz 245
 
-Digital an den Arbeitsstationen: 0-2 Willkommen in Haus Blaugrund · 0-3 Vom Märchen zur Blaugrund-Geschichte · 0-4 Blaugrund-Heft · 1-1 Merkblatt: Von den Karten zur Idee · 1-2 Schreibkarten Ort, Figur, Ereignis · 1-3 Würfle deine Geschichte · 1-5 Lösung Ü1 Die Einleitung · 1-6 Stufenkarten Ü1 und Ideen · 2-1 Merkblatt: Spannungsbogen · 2-2 Ü2 Der Schlüssel aus Treibholz · 2-4 Lösung Ü2 Bauplan-Bogen · 2-13 Stufenkarten Ü2 und Schreibplan · 3-1 Merkblatt: Spannungsmacher · 3-3 Ü4 Erzähle in Zeitlupe · 3-4 Lösungen Ü3 und Ü4 · 3-5 Stufenkarte Ü3 · 4-1 Ü5 Erzählen wie ein Profi · 4-3 Lösungen Ü5 und Ü6 · 4-4 Verbliste: Zauber- und Gruselverben im Präteritum · 4-5 Stufenkarte Ü6 · 5-3 So läuft die Schreibkonferenz · 5-12 Stufenkarte Schreiben und Überarbeiten · 6-1 Würfle ein Geisterwesen · 6-5 Ein Märchen wird zur Blaugrund-Geschichte
+Digital an den Arbeitsstationen: 0-2 Willkommen in Haus Blaugrund · 0-3 Vom Märchen zur Blaugrund-Geschichte · 0-4 Blaugrund-Heft · 1-1 Merkblatt: Von den Karten zur Idee · 1-2 Schreibkarten Ort, Figur, Ereignis · 1-3 Würfle deine Geschichte · 1-5 Lösung Ü1 Die Einleitung · 1-6 Stufenkarten Ü1 und Ideen · 2-1 Merkblatt: Spannungsbogen · 2-2 Ü2 Der Schlüssel aus Treibholz · 2-4 Lösung Ü2 Bauplan-Bogen · 2-13 Stufenkarten Ü2 und Schreibplan · 3-1 Merkblatt: Spannungsmacher · 3-3 Ü4 Erzähle in Zeitlupe · 3-4 Lösungen Ü3 und Ü4 · 3-5 Stufenkarten Ü3 und Ü4 · 4-1 Ü5 Erzählen wie ein Profi · 4-3 Lösungen Ü5 und Ü6 · 4-4 Verbliste: Zauber- und Gruselverben im Präteritum · 4-5 Stufenkarte Ü6 · 5-3 So läuft die Schreibkonferenz · 5-12 Stufenkarte Schreiben und Überarbeiten · 6-1 Würfle ein Geisterwesen · 6-5 Ein Märchen wird zur Blaugrund-Geschichte

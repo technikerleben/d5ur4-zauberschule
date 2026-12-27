@@ -167,7 +167,7 @@ function showTrio(){
   const [o,f,s] = trio;
   const d = document.getElementById("trio");
   d.innerHTML = `<div class="row">${mini(o,"⚀ Ort")}${mini(f,"⚁ Figur")}${mini(s,"⚂ Situation")}</div>
-    <div class="hint"><b>Deine Idee:</b> Was erlebt ${f.name}, wenn hier plötzlich das passiert: „${s.name}“? ${s.frage}<br><span style="font-size:.92rem;color:var(--muted)">„Du“ auf der Situationskarte ist deine Figur.</span></div>`;
+    <div class="hint"><b>Deine Idee:</b> Was erlebt ${f.name}, wenn hier plötzlich das passiert: „${s.name}“? ${s.frage}</div>`;
   d.classList.add("show");
 }
 document.querySelector(".bar").addEventListener("click", e=>{

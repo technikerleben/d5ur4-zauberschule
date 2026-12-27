@@ -209,64 +209,64 @@
    "name": "Der Schatten läuft davon",
    "sym": "◐",
    "richtung": "Geisterkunde",
-   "text": "Plötzlich bewegt sich dein Schatten anders als du. Er löst sich von deinen Füßen, winkt dir zu – und rennt davon.",
-   "frage": "Wohin will der Schatten? Was passiert, wenn du ihn nicht zurückholst?"
+   "text": "Plötzlich bewegt sich der Schatten deiner Figur von allein. Er löst sich von ihren Füßen, winkt ihr zu – und rennt davon.",
+   "frage": "Wohin will der Schatten? Was passiert, wenn deine Figur ihn nicht zurückholt?"
   },
   {
    "id": "sit-02-zeit",
    "name": "Die Zeit bleibt stehen",
    "sym": "⌛",
    "richtung": "Bannzauber",
-   "text": "Auf einmal erstarrt alles um dich herum: Menschen mitten im Schritt, Möwen in der Luft, Wellen wie aus Glas. Nur du kannst dich noch bewegen.",
-   "frage": "Wer oder was hat die Zeit angehalten? Wie bringst du sie wieder in Gang?"
+   "text": "Auf einmal erstarrt alles um deine Figur herum: Menschen mitten im Schritt, Möwen in der Luft, Wellen wie aus Glas. Nur sie kann sich noch bewegen.",
+   "frage": "Wer oder was hat die Zeit angehalten? Wie bringt deine Figur sie wieder in Gang?"
   },
   {
    "id": "sit-03-kopfstand",
    "name": "Die Welt steht kopf",
    "sym": "⇅",
    "richtung": "Bannzauber",
-   "text": "Erst fällt eine Tasse nach oben. Dann ein Buch. Dann schwebst du selbst langsam zur Decke – oder in den Himmel.",
-   "frage": "Warum gilt die Schwerkraft nicht mehr? Wie kommst du wieder auf den Boden?"
+   "text": "Erst fällt eine Tasse nach oben. Dann ein Buch. Dann schwebt deine Figur selbst langsam zur Decke – oder in den Himmel.",
+   "frage": "Warum gilt die Schwerkraft nicht mehr? Wie kommt deine Figur wieder auf den Boden?"
   },
   {
    "id": "sit-04-doppelgaenger",
    "name": "Der Doppelgänger",
    "sym": "👥",
    "richtung": "Geisterkunde",
-   "text": "Jemand kommt um die Ecke, der genauso aussieht wie du. Er lächelt – und behauptet vor allen anderen, er sei der Echte.",
-   "frage": "Wer steckt dahinter? Wie beweist du, dass du du bist?"
+   "text": "Eine Gestalt kommt um die Ecke, die genauso aussieht wie deine Figur. Sie lächelt – und behauptet vor allen anderen, sie sei die echte.",
+   "frage": "Wer steckt dahinter? Wie beweist deine Figur, dass sie die echte ist?"
   },
   {
    "id": "sit-05-tier",
    "name": "Das sprechende Tier",
    "sym": "🦀",
    "richtung": "beides",
-   "text": "Ein Tier sieht dich ganz ernst an. Dann sagt es klar und deutlich: „Du musst mir helfen. Sofort. Sonst ist es zu spät.“",
-   "frage": "Wobei braucht das Tier Hilfe? Warum hat es ausgerechnet dich gefragt?"
+   "text": "Ein Tier sieht deine Figur ganz ernst an. Dann sagt es klar und deutlich: „Du musst mir helfen. Sofort. Sonst ist es zu spät.“",
+   "frage": "Wobei braucht das Tier Hilfe? Warum fragt es ausgerechnet deine Figur?"
   },
   {
    "id": "sit-06-kaestchen",
    "name": "Das klopfende Kästchen",
    "sym": "▣",
    "richtung": "beides",
-   "text": "Vor dir liegt ein kleines Holzkästchen. Auf dem Deckel steht dein Name. Von innen klopft es leise – dreimal.",
-   "frage": "Was ist in dem Kästchen? Öffnest du es? Was passiert dann?"
+   "text": "Vor deiner Figur liegt ein kleines Holzkästchen. Auf dem Deckel steht ihr Name. Von innen klopft es leise – dreimal.",
+   "frage": "Was ist in dem Kästchen? Öffnet deine Figur es? Was passiert dann?"
   },
   {
    "id": "sit-07-schrift",
    "name": "Die unsichtbare Schrift",
    "sym": "✍",
    "richtung": "Geisterkunde",
-   "text": "Wie von einer unsichtbaren Hand erscheinen Buchstaben vor dir, im Staub, im Sand oder auf beschlagenem Glas: „GEH NICHT …“ Dann hört die Schrift auf.",
-   "frage": "Wer schreibt da? Wohin sollst du nicht gehen – und gehst du trotzdem?"
+   "text": "Wie von einer unsichtbaren Hand erscheinen Buchstaben vor deiner Figur, im Staub, im Sand oder auf beschlagenem Glas: „GEH NICHT …“ Dann hört die Schrift auf.",
+   "frage": "Wer schreibt da? Wohin soll deine Figur nicht gehen – und geht sie trotzdem?"
   },
   {
    "id": "sit-08-dreizehn",
    "name": "Dreizehn Glockenschläge",
    "sym": "🔔",
    "richtung": "Bannzauber",
-   "text": "Irgendwo schlägt eine Glocke. Du zählst mit: elf, zwölf … dreizehn. Als der letzte Ton verklingt, sieht alles um dich herum hundert Jahre älter aus.",
-   "frage": "In welcher Zeit bist du gelandet? Wie kommst du zurück?"
+   "text": "Irgendwo schlägt eine Glocke. Deine Figur zählt mit: elf, zwölf … dreizehn. Als der letzte Ton verklingt, sieht alles um sie herum hundert Jahre älter aus.",
+   "frage": "In welcher Zeit ist deine Figur gelandet? Wie kommt sie zurück?"
   },
   {
    "id": "sit-09-dunkelheit",
@@ -281,8 +281,8 @@
    "name": "Die Einladung um Mitternacht",
    "sym": "✉",
    "richtung": "beides",
-   "text": "Ein Brief flattert wie ein Vogel heran und landet vor dir. Darin steht: „Komm heute um Mitternacht. Allein.“ Unterschrieben ist er mit einem Namen, den niemand kennt.",
-   "frage": "Wer hat den Brief geschickt? Gehst du hin, und wen nimmst du trotzdem mit?"
+   "text": "Ein Brief flattert wie ein Vogel heran und landet vor deiner Figur. Darin steht: „Komm heute um Mitternacht. Allein.“ Unterschrieben ist er mit einem Namen, den niemand kennt.",
+   "frage": "Wer hat den Brief geschickt? Geht deine Figur hin, und wen nimmt sie trotzdem mit?"
   }
  ]
 }

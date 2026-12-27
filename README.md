@@ -28,7 +28,7 @@ Jedes Material hat eine Kennung:
 | **L** | Leihsatz | Einmal drucken und wiederverwenden: Blaugrund-Heft (Klassensatz, auch für die LEK), Kartensätze, Würfeltabellen |
 | **D** | nur digital | Merkblätter, Mustertexte, Verbliste, Aufgabenkarten, Lösungen · an der Arbeitsstation |
 
-Pro Kind sind das **11 Seiten** (statt rund 30 im Gruselmaterial).
+Pro Kind sind das **9 Seiten** (statt rund 30 im Gruselmaterial).
 
 ## Bauen
 
@@ -57,6 +57,14 @@ karten/index.html                Schreibkarten digital: 10 Orte, 10 Figuren, 10 
                                  (Daten aus inhalt/karten.json, Bilder in assets/bilder/karten/<id>.jpg)
 ```
 
+## Drei Etappen
+
+Der Lernweg bündelt die Pakete: **Etappe 1** (Paket 1 + 2) · **Etappe 2** (Paket 3 + 4) · **Etappe 3** (Paket 5).
+Jede Etappe endet mit einem Gelingensnachweis (GN1–GN3), danach Klassenarbeit an zwei Terminen (Termin 1 nach drei GN, Termin 2 alle anderen) und Wahlzeit.
+GN, Probearbeit und Klassenarbeit liegen **nicht** in diesem öffentlichen Repo.
+
+Zeichen: **□** Pflicht und **○** freiwillig stehen im Lernweg. Aufgaben auf den Blättern tragen nur Nummern.
+
 ## Pakete
 
 | Paket | Kompetenz | Kern |
@@ -66,7 +74,7 @@ karten/index.html                Schreibkarten digital: 10 Orte, 10 Figuren, 10 
 | 2 | K2 Handlung planen | Merkblatt J-W-A-D-D-A-A, Ü2 Mustergeschichte (mit/ohne Randspalte) + Bauplan-Bogen, Schreibplan, Übungsgeschichte planen (6 Anfänge), Stufenkarten |
 | 3 | K3 Spannung | Merkblatt Spannungsmacher, Ü3 Sinne (Gezeitenpfad), Ü4 Zeitlupe |
 | 4 | K4 anschaulich | Ü5 Profi (Ben in der Grotte), Ü6 wörtliche Rede, Verbliste |
-| 5 | K5 überarbeiten | Checkliste K1–K5 mit ●, Schreibkonferenz, Feedbackkarte, Schreibvorlagen, Übungsgeschichte schreiben, Stufenkarte |
+| 5 | K5 überarbeiten | Checkliste K1–K5 mit ●, Schreibkonferenz, Feedbackkarte, Schreibvorlagen, Schreibrahmen (★), Übungsgeschichte schreiben, Stufenkarte |
 | 6 | Wahlzeit | Geisterwesen würfeln + Steckbrief, Weltsteckbrief ★★★, Labyrinth, Märchen umformen |
 
 ## Aufbau

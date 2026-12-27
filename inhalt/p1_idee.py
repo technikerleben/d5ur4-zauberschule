@@ -69,11 +69,11 @@ EREIGNISSE = [
     ("Bannzauber", "Im Nebelgarten ist die Ranke über Nacht bis durch das Glasdach gewachsen."),
     ("Bannzauber", "Ein Schlüssel aus Treibholz passt in eine Tür, die gestern noch nicht da war."),
     ("Geisterkunde", "Ein Buch im Flüsterarchiv schreit, sobald jemand es öffnet."),
-    ("Geisterkunde", "Im Muschelsaal ruft eine Muschel deinen Namen."),
+    ("Geisterkunde", "Im Muschelsaal ruft eine Muschel den Namen deiner Figur."),
     ("Geisterkunde", "Die zugemauerte Tür im Schlafturm steht plötzlich offen."),
     ("Geisterkunde", "Kompass, der Kater, ist verschwunden. An seinem Lieblingsplatz liegt eine fremde Feder."),
     ("Geisterkunde", "Auf einem alten Klassenfoto im Flur bewegt sich ein Kind."),
-    ("Geisterkunde", "Das Licht geht aus, und jemand flüstert deinen Namen."),
+    ("Geisterkunde", "Das Licht geht aus, und jemand flüstert den Namen deiner Figur."),
     ("Geisterkunde", "Im Spiegel des Waschraums steht ein Satz, den niemand geschrieben hat."),
     ("Geisterkunde", "Der Kapitän trinkt keinen Tee mehr und starrt nur noch aufs Meer."),
     ("Geisterkunde", "Die Leuchtkreide glimmt blau, aber niemand ist zu sehen."),
@@ -119,12 +119,12 @@ WUERFEL_BANN = [
     ["Kompass, der Kater", "in der Tropfsteingrotte", "Die Ebbe kommt nicht.", "im ersten Herbststurm"],
 ]
 WUERFEL_GEIST = [
-    ["Noor", "im Flüsterarchiv", "Eine Stimme ruft deinen Namen.", "in der Geisterkunde-Nacht"],
+    ["Noor", "im Flüsterarchiv", "Eine Stimme ruft den Namen der Figur.", "in der Geisterkunde-Nacht"],
     ["Ben", "im Schlafturm", "Das Nebelkind zeigt auf eine Tür.", "bei dichtem Nebel"],
     ["Emre", "im versiegelten Flügel", "Der Kapitän ist verschwunden.", "um Mitternacht"],
     ["Ida und Noor", "in der Tropfsteingrotte", "Die zugemauerte Tür steht offen.", "bei Vollmond"],
     ["Wiebke, die Bäckerin", "auf dem Gezeitenpfad", "Ein Buch seufzt.", "als das Leuchtturmlicht flackert"],
-    ["ein neues Kind, das nie etwas isst", "im Muschelsaal", "Über dir sind Schritte, wo kein Raum ist.", "in der längsten Nacht des Jahres"],
+    ["ein neues Kind, das nie etwas isst", "im Muschelsaal", "Von oben kommen Schritte, wo kein Raum ist.", "in der längsten Nacht des Jahres"],
 ]
 
 

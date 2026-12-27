@@ -46,7 +46,10 @@ S3 = [
     k("Checks", "Prüfe deine Geschichte in Runden. Runde 1 machen alle: Das muss in jeder Geschichte stimmen. Danach machst du sie mit Runde 2 und 3 noch besser."),
     {"t": "raster", "spalten": 1, "felder": [
         {"titel": "Runde 1 · ● Das muss stimmen", "inhalt": [{"t": "check", "items": [
-            "Gibt es ein Problem und einen spannenden Höhepunkt? {heft:2}",
+            "Kommen Ort, Figur und Ereignis von den Karten vor?",
+            "Sagt die Einleitung wer, wo und wann? {heft:2}",
+            "Gibt es ein klares Problem und einen Höhepunkt? {heft:2}",
+            "Passt der Schluss zur Geschichte? {heft:2}",
             "Gibt es mindestens eine wörtliche Rede mit richtigen Zeichen? {heft:11}",
             "Stehen alle Verben im Präteritum? {heft:7}",
             "Satzanfänge und Nomen groß, am Satzende ein Zeichen? {heft:12}"]}]},

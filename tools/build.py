@@ -30,11 +30,11 @@ import satz  # noqa: E402
 MODULE = ["p0_start", "heft", "p1_idee", "p2_planen", "p3_spannung", "p4_anschaulich", "p5_ueberarbeiten", "p6_wahl", "stufenkarten"]
 PAKETE = {
     0: "Start · Vom Märchen nach Haus Blaugrund",
-    1: "Von den Karten zur Idee (K1)",
-    2: "Die Handlung planen (K2)",
-    3: "Spannung erzeugen (K3)",
-    4: "Anschaulich erzählen und wörtliche Rede (K4)",
-    5: "Schreiben und überarbeiten (K5)",
+    1: "Etappe 1 · Von den Karten zur Idee (K1)",
+    2: "Etappe 1 · Die Handlung planen (K2)",
+    3: "Etappe 2 · Spannung erzeugen (K3)",
+    4: "Etappe 2 · Anschaulich erzählen und wörtliche Rede (K4)",
+    5: "Etappe 3 · Schreiben und überarbeiten (K5)",
     6: "Wahlzeit",
 }
 MIN_PT = {"K": 12.0, "B": 12.0, "L": 9.8, "D": 10.5}  # A4-Druck; Grundschrift K/B 14 pt, D/L 12,5 pt
@@ -190,7 +190,7 @@ def stationen(alle: list[dict]):
         if not ms:
             continue
         links = "".join(f'<a href="../ausgabe/paket-{p}/digital/{m["_pdf"].name}"><b>{m["id"]}</b> {m["titel"]}</a>' for m in ms)
-        teile.append(f'<section><h2>Paket {p} · {titel}</h2><div class=grid>{links}</div></section>')
+        teile.append(f'<section><h2>{titel} <small>· Paket {p}</small></h2><div class=grid>{links}</div></section>')
     html = f"""<!doctype html><html lang=de><head><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1"><title>Haus Blaugrund · Arbeitsstation</title>
 <style>{satz.font_css()}

@@ -43,13 +43,12 @@ KONFERENZ = {
             {"titel": "Zuhörkind Inhalt", "text": "achtet auf Karten, Handlung und Spannung (K1–K3)"},
             {"titel": "Zuhörkind Sprache", "text": "achtet auf Verben, Satzanfänge, wörtliche Rede und Fehler (K4–K5)"}]},
         {"t": "h", "text": "Ablauf"},
-        {"t": "check", "items": [
-            "**1 · Vorlesen.** Das Autorenkind liest die ganze Geschichte vor.",
-            "**2 · Loben.** Beide Zuhörkinder sagen, was ihnen gefallen hat. Wo war es am spannendsten?",
-            "**3 · Fragen.** Was habt ihr nicht verstanden? Wo hat etwas gefehlt?",
-            "**4 · Tipps.** Jedes Zuhörkind schreibt **einen** Tipp auf die Feedbackkarte. Nutzt dafür die Checkliste.",
-            "**5 · Wechseln.** Das nächste Kind liest vor.",
-            "**6 · Überarbeiten.** Jedes Kind überarbeitet seine Geschichte in einer neuen Fassung."]},
+        {"t": "auf", "nr": "1", "text": "**Vorlesen.** Das Autorenkind liest die ganze Geschichte vor."},
+        {"t": "auf", "nr": "2", "text": "**Loben.** Beide Zuhörkinder sagen, was ihnen gefallen hat. Wo war es am spannendsten?"},
+        {"t": "auf", "nr": "3", "text": "**Fragen.** Was habt ihr nicht verstanden? Wo hat etwas gefehlt?"},
+        {"t": "auf", "nr": "4", "text": "**Tipps.** Jedes Zuhörkind schreibt **einen** Tipp auf die Feedbackkarte. Nutzt dafür die Checkliste."},
+        {"t": "auf", "nr": "5", "text": "**Wechseln.** Das nächste Kind liest vor."},
+        {"t": "auf", "nr": "6", "text": "**Überarbeiten.** Jedes Kind überarbeitet seine Geschichte in einer neuen Fassung."},
         {"t": "h", "text": "Überarbeiten: vier Werkzeuge"},
         {"t": "tab", "breiten": ["24%", "76%"], "zeilen": [
             ["**Ersetzen**", "ein blasses Wort durch ein treffendes: ging → schlich"],
@@ -107,6 +106,6 @@ SCHREIBVORLAGE = {
     ],
 }
 
-from inhalt.p2_planen import ANFANG_SCHREIBEN  # noqa: E402
+from inhalt.p2_planen import ANFANG_SCHREIBEN, SCHREIBRAHMEN  # noqa: E402
 
-MATERIAL = [CHECKLISTE, CHECKLISTE_B, KONFERENZ, FEEDBACK, SCHREIBVORLAGE] + ANFANG_SCHREIBEN
+MATERIAL = [CHECKLISTE, CHECKLISTE_B, KONFERENZ, FEEDBACK, SCHREIBVORLAGE, SCHREIBRAHMEN] + ANFANG_SCHREIBEN

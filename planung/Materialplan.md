@@ -26,6 +26,14 @@ Stand: 21.12.2026
 - Mindeststandard sichtbar: ● in der Checkliste, Heft-Checks in Runden (Runde 1 = Mindeststandard)
 - Zusatzaufgaben: ➜ Weiterdenken statt Sterne
 
+## Überarbeitung 27.12.2026: nach dem kritischen Review
+
+- Lernweg in drei Etappen mit GN1–GN3 und zwei Terminen für die Klassenarbeit; Ü4 Zeitlupe ist Pflicht (Stufenkarte in 3-5)
+- nummerierte Aufgaben ohne ○, damit ○ nur noch „freiwillig“ (Lernweg) oder Ankreuzfeld heißt
+- Heft Runde 1 enthält jetzt alle sieben ●-Punkte der Checkliste, auch Karten, Einleitung und Schluss
+- Schreibplan (2-5) nur noch eine Seite; die Seiten zum Ausschreiben sind der Schreibrahmen (5-13, Bedarfsstapel, Etappe 3)
+- Situationskarten, Ereigniskarten und Würfeltabellen sprechen von „deiner Figur“ statt von „du“
+
 ## Zuordnung Gruselmaterial → Blaugrund
 
 | Gruselmaterial | Blaugrund | Art |
@@ -37,7 +45,7 @@ Stand: 21.12.2026
 | Ü2 Die Einleitung | 1-4 Ü1 Die Einleitung | K |
 | Ü3 Ben im Keller | 4-1 Ü5 Ben in der Grotte | D (Heft) |
 | Ü4 Sinne Bus-Bild | 3-2 Ü3 Sinne auf dem Gezeitenpfad | K |
-| Schreibplan (3 S.) | 2-5 Schreibplan (Material A/B/C ergänzt) | K (+ B 2-6) |
+| Schreibplan (3 S.) | 2-5 Schreibplan (Material A/B/C ergänzt) + 5-13 Schreibrahmen | K (+ B 2-6) + B |
 | 12 Fortsetzungsanfänge | sechs Anfänge: 2-7 bis 2-12 planen, 5-6 bis 5-11 schreiben | B |
 | Würfelgeschichte | 1-3 Würfeltabellen Bannzauber / Geisterkunde | L + D |
 | Gruselfigur würfeln + blanko | 6-1 Geisterwesen würfeln + 6-2 Steckbrief | L + B |

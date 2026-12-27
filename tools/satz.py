@@ -93,14 +93,16 @@ def blk(b: dict) -> str:
     if t == "p":
         cls = f' class="{b["cls"]}"' if b.get("cls") else ""
         return f'<p{cls}>{inl(b["text"])}</p>'
-    if t == "auf":  # Aufgabe mit Abhakkreis; pflicht: Kästchen + Stufenwahl; weiter: Weiterdenken-Aufgabe
+    if t == "auf":  # Aufgabe: mit nr nur die Nummer, sonst ○; pflicht: Kästchen + Stufenwahl; weiter: Weiterdenken-Aufgabe
         heft = f' <span class=heft>Heft S. {b["heft"]}</span>' if b.get("heft") else ""
         nr = f'<b class=anr>{b["nr"]}</b>' if b.get("nr") else ""
-        zeichen = "□" if b.get("pflicht") else "○"
+        # Nummerierte Aufgaben tragen kein Zeichen: ○ heißt im Lernweg „freiwillig“, □ „Pflicht“.
+        zeichen = "□" if b.get("pflicht") else "" if b.get("nr") else "○"
+        kreis = f"<span class=kreis>{zeichen}</span>" if zeichen else ""
         weiter = '<span class=weiter>➜ Weiterdenken</span> ' if b.get("weiter") else ""
         stufen = '<span class=stufen>★ · ★★ · ★★★</span>' if b.get("pflicht") and b.get("stufen", True) else ""
         cls = "auf pflicht" if b.get("pflicht") else "auf"
-        return f'<div class="{cls}"><span class=kreis>{zeichen}</span>{nr}<div class=atext>{weiter}{inl(b["text"])}{heft}</div>{stufen}</div>'
+        return f'<div class="{cls}">{kreis}{nr}<div class=atext>{weiter}{inl(b["text"])}{heft}</div>{stufen}</div>'
     if t == "stufe":  # Stufenwahl oben auf einem Arbeitsblatt
         hinweis = inl(b.get("text", "Hilfen für ★ und Aufträge für ★★★ findest du an der Station."))
         return f'<div class=stufenwahl><b>Ich arbeite auf:</b> ○ ★ &nbsp; ○ ★★ &nbsp; ○ ★★★<span>{hinweis}</span></div>'
@@ -199,7 +201,7 @@ ul{margin:0 0 2mm 6mm}li{margin-bottom:.8mm}
 .check>div{display:flex;gap:2.2mm;margin-bottom:1.4mm}
 .linien>div{height:var(--h);border-bottom:.7pt solid #444}
 .kasten{border:1.2pt solid #111;border-radius:2.5mm;padding:2.5mm 3.5mm;margin:2.5mm 0}
-.kasten.grau{border-color:#777}.kasten.dick{border-width:2pt}.kasten.strich{border-style:dashed}
+.kasten.grau{border-color:#777}.kasten.dick{border-width:2pt}.kasten.strich{border-style:dashed}.kasten.gn{border-width:2pt;padding:.8mm 2.5mm;margin:1.8mm 0}.kasten.gn .auf{margin:.6mm 0}
 .ktitel{font-weight:700;margin-bottom:1mm}
 .kasten p:last-child{margin-bottom:0}
 table.tab{width:100%;border-collapse:collapse;margin:2mm 0;table-layout:fixed}

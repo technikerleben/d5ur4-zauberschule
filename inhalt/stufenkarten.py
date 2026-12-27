@@ -97,6 +97,18 @@ UE3 = karte("3-5", 3, "Ü3", "Mit allen Sinnen", [
     P("**Aufgabe 2:** Mindestens acht Sätze. Die Stimmung kippt: Erst ist es ruhig, dann wird es unheimlich. Nutze einen Vergleich mit „wie“."),
 ])
 
+UE4 = karte("3-5", 3, "Ü4", "Erzähle in Zeitlupe", [
+    P("**Aufgabe 1:** Beantworte vier Fragen: Was hört Ida? Was sieht sie? Was fühlt ihr Körper? Was macht der Geist?"),
+    P("**Aufgabe 2:** Schreibe mindestens fünf Sätze. Nutze diese Satzanfänge:"),
+    L("Langsam drückte Ida …", "Die Tür …", "Zuerst sah sie nur …", "Dann …", "Ihr Herz …"),
+], [
+    P("Bearbeite Aufgabe 1 und 2 so, wie sie dort stehen: alle Fragen und mindestens acht Sätze."),
+], [
+    P("**Aufgabe 1:** Notiere nur Stichwörter zu den Sinnen und Gedanken, die du wirklich brauchst."),
+    P("**Aufgabe 2:** Schreibe mindestens zehn Sätze ohne den vorgegebenen Anfang. Benutze mindestens vier Spannungsmacher vom Merkblatt."),
+    P("Bearbeite dazu Aufgabe 3 oder 4."),
+])
+
 # ----------------------------------------------------------------- Paket 4
 UE6 = karte("4-5", 4, "Ü6", "Wörtliche Rede", [
     P("**So sind die Sätze gebaut:**\nBegleitsatz vorn:  Herr Knarr brummte **:  „** Ihr seid spät. **“**\nBegleitsatz hinten:  **„** Wer ist da? **“ ,** flüsterte Noor."),
@@ -115,7 +127,7 @@ UE6 = karte("4-5", 4, "Ü6", "Wörtliche Rede", [
 
 # ----------------------------------------------------------------- Paket 5
 SCHREIBEN = karte("5-12", 5, "", "Geschichte schreiben und überarbeiten", [
-    P("Schreibe mit deinem Schreibplan auf eine Schreibvorlage. Schreibe zu jedem Feld deines Plans zwei bis drei Sätze."),
+    P("Lege deinen Schreibplan neben den **Schreibrahmen** (Bedarfsstapel). Er hat für jeden Teil ein eigenes Feld. Schreibe zu jedem Teil mindestens zwei bis drei Sätze, zum Höhepunkt mehr."),
     P("**Prüfen:** Runde 1 im Heft auf Seite 3, das sind die ●-Punkte der Checkliste."),
     P("**Überarbeiten:** Verbessere alles, was bei den ●-Punkten noch nicht stimmt."),
 ], [
@@ -138,7 +150,7 @@ def mat(id_, paket, titel, seiten):
 MATERIAL = [
     mat("1-6", 1, "Stufenkarten Ü1 und Ideen", [UE1, IDEEN]),
     mat("2-13", 2, "Stufenkarten Ü2 und Schreibplan", [UE2, PLAN]),
-    mat("3-5", 3, "Stufenkarte Ü3", [UE3]),
+    mat("3-5", 3, "Stufenkarten Ü3 und Ü4", [UE3, UE4]),
     mat("4-5", 4, "Stufenkarte Ü6", [UE6]),
     mat("5-12", 5, "Stufenkarte Schreiben und Überarbeiten", [SCHREIBEN]),
 ]

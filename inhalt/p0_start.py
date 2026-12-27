@@ -2,45 +2,51 @@
 
 P = {"pflicht": True}
 
+
+def gn(text):
+    """Gelingensnachweis: Abschluss einer Etappe, hervorgehobene Pflichtzeile."""
+    return {"t": "kasten", "stil": "gn", "inhalt": [dict(P, t="auf", stufen=False, text=text)]}
+
+
 LERNWEG = {
     "id": "0-1", "titel": "Lernweg", "paket": 0, "art": "K",
     "seiten": [[
         {"t": "kopf", "titel": "Mein Lernweg · Spannend erzählen", "unter": "Dein **Blaugrund-Heft** hilft dir bei jeder Übung."},
         {"t": "kasten", "inhalt": [
-            {"t": "p", "text": "**□ Das machen alle.** Kreise ein, auf welcher Stufe du gearbeitet hast:\n**★** mit vielen Hilfen · **★★** mit einigen Hilfen · **★★★** mit wenig Vorgaben. Die Stufenkarten liegen an der Station."},
+            {"t": "p", "text": "**□ Das machen alle.** Kreise ein, auf welcher Stufe du gearbeitet hast:\n**★** mit vielen Hilfen · **★★** mit einigen Hilfen · **★★★** mit wenig Vorgaben. Die Stufenkarten und Merkblätter findest du an der Station."},
             {"t": "p", "text": "**○ Übung oder Wahl.** Mach das, wenn du mehr üben willst oder Zeit hast."},
             {"t": "p", "text": "**Deine Richtung:** Bannzauber oder Geisterkunde. Du darfst jederzeit wechseln."}]},
-        {"t": "h", "text": "0 · Start"},
+        {"t": "h", "text": "Start"},
         dict(P, t="auf", stufen=False, text="Lies „Willkommen in Haus Blaugrund“ an der Station."),
         dict(P, t="auf", stufen=False, text="Schreibe deinen Überarbeitungstipp aus der Märchenarbeit als Startziel in deinen Lernbuddy."),
         {"t": "auf", "text": "Vom Märchen zur Blaugrund-Geschichte: drei Unterschiede ins Heft"},
-        {"t": "h", "text": "1 · Von den Karten zur Idee"},
+        {"t": "h", "text": "Etappe 1 · Idee und Plan"},
         dict(P, t="auf", text="**Ü1** Die Einleitung", heft="2"),
         dict(P, t="auf", text="Ziehe ein Trio (Ort, Figur, Ereignis) oder würfle. Notiere drei Ideen, wähle eine."),
-        {"t": "h", "text": "2 · Die Handlung planen"},
         dict(P, t="auf", text="**Ü2** Der Schlüssel aus Treibholz: Bauplan-Bogen"),
         dict(P, t="auf", text="Plane **deine Geschichte** aus deinem Trio mit dem Schreibplan."),
         {"t": "auf", "text": "Übungsgeschichte: Plane einen Geschichtenanfang (Teil 1 und 2)."},
-        {"t": "h", "text": "3 · Spannung erzeugen"},
-        dict(P, t="auf", text="**Ü3** Mit allen Sinnen: auf dem Gezeitenpfad", heft="4"),
-        {"t": "auf", "text": "**Ü4** Erzähle in Zeitlupe", "heft": "3"},
+        gn("**Gelingensnachweis 1:** Schreibplan zu neuen Karten"),
     ], [
-        {"t": "h", "text": "4 · Anschaulich erzählen"},
+        {"t": "h", "text": "Etappe 2 · Spannend und anschaulich erzählen"},
+        dict(P, t="auf", text="**Ü3** Mit allen Sinnen: auf dem Gezeitenpfad", heft="4"),
+        dict(P, t="auf", text="**Ü4** Erzähle in Zeitlupe", heft="4"),
         dict(P, t="auf", text="**Ü6** Wörtliche Rede", heft="11"),
         {"t": "auf", "text": "**Ü5** Erzählen wie ein Profi: Ben in der Grotte", "heft": "5–10"},
         {"t": "auf", "text": "Suche in der Verbliste fünf Verben für deine Geschichte.", "heft": "7"},
-        {"t": "h", "text": "5 · Schreiben und überarbeiten"},
+        gn("**Gelingensnachweis 2:** eine blasse Stelle spannend erzählen"),
+        {"t": "h", "text": "Etappe 3 · Schreiben und überarbeiten"},
         dict(P, t="auf", text="Schreibe **deine Geschichte** nach deinem Plan."),
         dict(P, t="auf", text="Prüfe sie mit der Checkliste. Die Punkte mit ● müssen stimmen."),
         dict(P, t="auf", stufen=False, text="Schreibkonferenz zu dritt mit der Feedbackkarte"),
-        dict(P, t="auf", text="Überarbeite deine Geschichte in einer neuen Fassung."),
         {"t": "auf", "text": "Übungsgeschichte: Schreibe deinen Geschichtenanfang zu Ende (Teil 3 und 4)."},
-        {"t": "kasten", "stil": "strich", "text": "**Wenn du auf ★★★ mit deiner eigenen Welt arbeitest:** Schreibe vor der Arbeit einmal eine Geschichte mit Karten, die du nicht selbst gemacht hast. In der Arbeit bekommst du fremde Karten."},
-        {"t": "h", "text": "Lernerfolgskontrolle"},
-        dict(P, t="auf", stufen=False, text="Schreibe die Arbeit. Du darfst das Blaugrund-Heft benutzen."),
-        {"t": "h", "text": "6 · Wahlzeit · Suche dir etwas aus"},
+        gn("**Gelingensnachweis 3:** deine überarbeitete Geschichte"),
+        {"t": "kasten", "stil": "strich", "text": "**★★★ mit eigener Welt?** Schreibe vor der Arbeit einmal eine Geschichte mit fremden Karten. Solche Karten bekommst du auch in der Arbeit."},
+        {"t": "h", "text": "Klassenarbeit"},
+        dict(P, t="auf", stufen=False, text="Schreibe die Arbeit an einem der zwei Termine. Das Blaugrund-Heft darfst du benutzen.\n**Termin 1:** wenn du alle drei Gelingensnachweise geschafft hast\n**Termin 2:** alle anderen"),
+        {"t": "h", "text": "Wahlzeit · Suche dir etwas aus"},
         {"t": "check", "items": [
-            "Würfle ein Geisterwesen und gestalte einen Steckbrief. Oder schreibe als dein Wesen einen Ich-Text.",
+            "Geisterwesen würfeln: Steckbrief oder Ich-Text",
             "Labyrinthgeschichte: Finde deinen Weg durch Haus Blaugrund.",
             "Erfinde deine eigene Zauberschule mit einem Weltsteckbrief.",
             "Ein Märchen wird zur Blaugrund-Geschichte.",
