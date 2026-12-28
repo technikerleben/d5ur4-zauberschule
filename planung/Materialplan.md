@@ -72,5 +72,5 @@ Spannend und unheimlich, nie brutal: kein Blut, keine Gewalt. Gestrichen wurden 
 
 - Ü5 in Stufen, Merkblätter sprachlich vereinfachen (Sperrregel: eigene Impulse, nicht aus den Karten 1-2)
 - Inputs (HTML-Präsentationen) zu den Paketen
-- Lern-App / digitaler Kartenwürfel
+- Lern-App / digitaler Kartenwürfel (Grundlage: `planung/Testkind_Lernapp_Maerchen.md`)
 - Ereigniskarten ohne Bild; Bilder für Orte 9–10 und Figuren liegen vor, weitere Motive laut Bildliste offen
